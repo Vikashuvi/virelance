@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  /* Core Brand Palette — White-first, Purple-led, Black used sparingly */
+  --vl-white: #ffffff;
+  --vl-alabaster: #f7f6fa;
+  --vl-surface-light-elevated: #eeecf6;
+  --vl-ink: #14121d;
+  --vl-black: #07070a;
+  --vl-surface-dark: #111116;
+  --vl-surface-dark-elevated: #1a1a23;
+
+  /* Purple Brand Ramp */
+  --vl-purple-50: #f5f3ff;
+  --vl-purple-100: #ede9fe;
+  --vl-purple-200: #ddd6fe;
+  --vl-purple-300: #c4b5fd;
+  --vl-purple-400: #a78bfa;
+  --vl-purple-500: #8b5cf6;
+  --vl-purple-600: #7c3aed;
+  --vl-purple-700: #6d28d9;
+  --vl-purple-800: #5b21b6;
+  --vl-purple-900: #3b0764;
+
+  /* Semantic Defaults (White-First Agency Theme) */
+  --background: var(--vl-white);
+  --foreground: var(--vl-ink);
+  --surface: var(--vl-alabaster);
+  --surface-elevated: var(--vl-surface-light-elevated);
+  --muted-foreground: #524e63;
+  --border-subtle: rgba(20, 18, 29, 0.1);
+  --border-strong: rgba(20, 18, 29, 0.24);
+  --accent: var(--vl-purple-600);
+  --accent-hover: var(--vl-purple-700);
+  --accent-text: var(--vl-purple-700);
+  --focus-ring: var(--vl-purple-600);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: var(--vl-black);
+  --foreground: var(--vl-white);
+  --surface: var(--vl-surface-dark);
+  --surface-elevated: var(--vl-surface-dark-elevated);
+  --muted-foreground: #b2aec4;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --accent: var(--vl-purple-600);
+  --accent-hover: var(--vl-purple-700);
+  --accent-text: var(--vl-purple-300);
+  --focus-ring: var(--vl-purple-400);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+
+  --color-purple-50: var(--vl-purple-50);
+  --color-purple-100: var(--vl-purple-100);
+  --color-purple-200: var(--vl-purple-200);
+  --color-purple-300: var(--vl-purple-300);
+  --color-purple-400: var(--vl-purple-400);
+  --color-purple-500: var(--vl-purple-500);
+  --color-purple-600: var(--vl-purple-600);
+  --color-purple-700: var(--vl-purple-700);
+  --color-purple-800: var(--vl-purple-800);
+  --color-purple-900: var(--vl-purple-900);
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-im-fell), Georgia, Cambria, "Times New Roman", serif;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Accessible focus indicator */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Windows Forced Colors Mode support */
+@media (forced-colors: active) {
+  :root,
+  [data-theme="dark"] {
+    --background: Canvas;
+    --foreground: CanvasText;
+    --surface: Canvas;
+    --surface-elevated: Canvas;
+    --muted-foreground: GrayText;
+    --border-subtle: CanvasText;
+    --border-strong: CanvasText;
+    --accent: Highlight;
+    --accent-hover: Highlight;
+    --accent-text: LinkText;
+    --focus-ring: Highlight;
+  }
+}

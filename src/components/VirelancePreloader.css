@@ -1,0 +1,88 @@
+.vp_root {
+  --vp-bg: #121212;
+  --vp-blob: #f2f2ef;
+  --vp-count-color: #f2f2ef;
+  --vp-mark-color: #121212;
+  --vp-margin: clamp(20px, 2.8vw, 48px);
+  --vp-count: clamp(72px, 10vw, 176px);
+  position: relative;
+  min-height: 100svh;
+}
+
+.vp_page {
+  position: relative;
+  z-index: 2;
+}
+
+.vp_root.is-loading .vp_page {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  clip-path: circle(var(--vp-r, 0px) at 50% 50%);
+}
+
+.vp_loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: var(--vp-bg);
+  overflow: hidden;
+}
+
+.vp_loader.is-done {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.vp_goo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.vp_blobs {
+  fill: var(--vp-blob);
+}
+
+.vp_mark {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: var(--vp-mark, 68px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  color: var(--vp-mark-color);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.vp_count {
+  position: absolute;
+  left: var(--vp-margin);
+  bottom: calc(var(--vp-margin) - 0.12em);
+  margin: 0;
+  display: flex;
+  overflow: clip;
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--vp-count);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--vp-count-color);
+}
+
+.vp_digit {
+  display: block;
+  height: 1em;
+  overflow: clip;
+}
+
+.vp_strip {
+  display: flex;
+  flex-direction: column;
+}

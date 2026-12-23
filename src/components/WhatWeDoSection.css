@@ -1,0 +1,37 @@
+.wwd_row {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.wwd_tag {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@media (hover: hover) and (min-width: 992px) {
+  .wwd_reveal {
+    max-height: 0px;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .wwd_row:hover,
+  .wwd_row:focus-within {
+    background-color: var(--vl-purple-600, #7c3aed);
+    color: #ffffff;
+  }
+
+  .wwd_row:hover .wwd_tag,
+  .wwd_row:focus-within .wwd_tag {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+  }
+
+  .wwd_row:hover .wwd_desc,
+  .wwd_row:focus-within .wwd_desc {
+    color: var(--vl-purple-100, #ede9fe);
+  }
+
+  .wwd_row:hover .wwd_reveal,
+  .wwd_row:focus-within .wwd_reveal {
+    max-height: 290px;
+  }
+}
