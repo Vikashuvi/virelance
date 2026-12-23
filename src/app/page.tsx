@@ -7,10 +7,7 @@ import { WhatWeDoSection } from "@/components/WhatWeDoSection";
 import { OurProductsSection } from "@/components/OurProductsSection";
 import { CtaSection } from "@/components/CtaSection";
 import { Footer } from "@/components/Footer";
-import {
-  BuiltToScaleScribble,
-  LeftHeadlineAccent,
-} from "@/components/HeroScribbles";
+import { LoopArrowScribble } from "@/components/HeroScribbles";
 
 const CAMPAIGN_ITEMS = [
   { image: "/images/hero/campaign-1.jpg", text: "Custom Software" },
@@ -30,19 +27,16 @@ export default function Home() {
         <main>
         {/* Hero Section */}
         <div className="flex min-h-screen flex-col justify-between bg-[#EAE7F3] pt-[72px] pb-10 sm:pt-[84px] sm:pb-12">
-          {/* Top Hero Copy + Scribbles */}
+          {/* Top Hero Copy + Refined Scribbles */}
           <section className="mx-auto flex w-full max-w-5xl flex-col items-center px-6 pt-6 text-center sm:pt-8">
-            {/* Headline + Well-Spaced Hand-Drawn Scribbles */}
             <div className="relative mx-auto flex w-full max-w-3xl items-center justify-center">
-              <LeftHeadlineAccent className="absolute -top-2 left-4 hidden md:block lg:left-2" />
-
               <h1 className="font-sans text-4xl font-extrabold leading-[1.06] tracking-[-0.035em] text-foreground sm:text-6xl lg:text-[4rem]">
                 Turning Vision
                 <br />
                 Into <span className="text-purple-600">Technology.</span>
               </h1>
 
-              <BuiltToScaleScribble className="absolute -bottom-8 -right-4 hidden md:flex lg:-right-12" />
+              <LoopArrowScribble className="absolute -bottom-14 -right-6 hidden md:flex lg:-right-20" />
             </div>
 
             {/* IM Fell DW Pica Paratext */}

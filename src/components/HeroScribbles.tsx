@@ -1,34 +1,4 @@
-export function LeftHeadlineAccent({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 38 38"
-      fill="none"
-      className={`h-7 w-7 text-purple-600/80 ${className}`}
-    >
-      <path
-        d="M11 26 C12 18 15 12 19 6"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M18 28 C21 22 25 18 31 15"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M6 17 C9 15 12 13 14 10"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-export function BuiltToScaleScribble({
+export function LoopArrowScribble({
   className = "",
 }: {
   className?: string;
@@ -36,31 +6,30 @@ export function BuiltToScaleScribble({
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none select-none flex flex-col items-start ${className}`}
+      className={`pointer-events-none select-none flex flex-col items-center ${className}`}
     >
-      <p
+      <span
         style={{ fontFamily: "var(--font-scribble), cursive" }}
-        className="ml-2 rotate-[14deg] text-center text-xl font-semibold leading-[0.95] text-[#14121D] sm:text-2xl"
+        className="rotate-[10deg] text-2xl font-semibold leading-none text-[#14121D] sm:text-3xl"
       >
-        Tailored
-        <br />
-        for you
-      </p>
+        Built to scale
+      </span>
       <svg
-        viewBox="0 0 88 64"
+        viewBox="0 0 112 88"
         fill="none"
-        className="-mt-1 h-12 w-16 text-[#14121D]"
+        className="mt-1 h-20 w-28 text-[#14121D] sm:h-24 sm:w-32"
       >
+        {/* Organic hand-drawn loop-arrow pointing down-left toward the gallery */}
         <path
-          d="M10 6 C36 8 58 24 56 52"
+          d="M62 8 C84 17 92 38 72 45 C52 52 44 30 60 24 C76 17 96 40 72 66 C64 75 53 79 44 80"
           stroke="currentColor"
-          strokeWidth="1.85"
+          strokeWidth="2.2"
           strokeLinecap="round"
         />
         <path
-          d="M46 43 L56 54 L66 43"
+          d="M54 71 L42 80 L54 86"
           stroke="currentColor"
-          strokeWidth="1.85"
+          strokeWidth="2.2"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
