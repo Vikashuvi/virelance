@@ -86,3 +86,10 @@
   display: flex;
   flex-direction: column;
 }
+
+.vp_cell {
+  display: block;
+  height: 1em;
+  min-width: 0.56em;
+  text-align: right;
+}

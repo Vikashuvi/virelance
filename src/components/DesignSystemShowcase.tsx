@@ -21,29 +21,20 @@ function VirelanceMark({ className = "h-8 w-auto" }: { className?: string }) {
   );
 }
 
-function VirelanceLockup({ className = "h-9 w-auto" }: { className?: string }) {
+function VirelanceLockup({
+  className = "h-9 w-auto",
+  inverted = false,
+}: {
+  className?: string;
+  inverted?: boolean;
+}) {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 470 79.2"
-      fill="none"
-      role="img"
-      aria-label="Virelance logo"
-      className={className}
-    >
-      <path d={VL_MARK_PATH} fill="currentColor" />
-      <text
-        x="150"
-        y="64"
-        fill="currentColor"
-        className="font-sans"
-        fontSize="66"
-        fontWeight="600"
-        letterSpacing="-0.025em"
-      >
-        Virelance
-      </text>
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/images/virelance-logo.svg"
+      alt="Virelance logo"
+      className={`${className} ${inverted ? "brightness-0 invert" : ""}`}
+    />
   );
 }
 
@@ -76,7 +67,10 @@ export function DesignSystemShowcase() {
       <header className="sticky top-0 z-30 border-b border-border-subtle bg-background/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3">
-            <VirelanceLockup className="h-8 w-auto text-foreground" />
+            <VirelanceLockup
+              className="h-7 w-auto"
+              inverted={theme === "dark"}
+            />
             <span className="hidden rounded-full border border-border-subtle bg-surface px-2.5 py-0.5 text-xs font-semibold text-accent-text sm:inline-block">
               Design System v1.1
             </span>
@@ -213,7 +207,7 @@ export function DesignSystemShowcase() {
             {/* Lockup on Purple */}
             <div className="flex flex-col justify-between rounded-2xl border border-purple-700 bg-purple-600 p-6 text-white">
               <div className="flex h-28 items-center justify-center">
-                <VirelanceLockup className="h-11 w-auto text-white" />
+                <VirelanceLockup className="h-10 w-auto" inverted />
               </div>
               <div className="border-t border-white/20 pt-3">
                 <p className="text-sm font-bold">Reversed Lockup (White)</p>

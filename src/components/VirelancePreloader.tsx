@@ -124,7 +124,7 @@ export function VirelancePreloader({
 
       function assetProgress() {
         const imgs = Array.from(document.images).filter(
-          (img) => !loader!.contains(img)
+          (img) => !loader!.contains(img) && img.loading !== "lazy"
         );
         if (!imgs.length) return 1;
         return imgs.filter((img) => img.complete).length / imgs.length;
@@ -190,6 +190,7 @@ export function VirelancePreloader({
           strip.className = "vp_strip";
           cells.forEach((c) => {
             const cell = document.createElement("span");
+            cell.className = "vp_cell";
             cell.textContent = c;
             strip.appendChild(cell);
           });
@@ -228,8 +229,9 @@ export function VirelancePreloader({
         return n >= 100 ? [1, 10, 10] : [0, Math.floor(n / 10), n % 10];
       }
 
-      function paintCounter(v: number) {
+      function paintCounter(rawV: number) {
         if (!digits.length || !count) return;
+        const v = Math.min(1, Math.max(0, rawV));
         const n = v * 100;
         const k = Math.min(STEPS - 1, Math.floor(n / 25));
         const t = Math.min(1, Math.max(0, (n - k * 25) / 25));
@@ -312,13 +314,13 @@ export function VirelancePreloader({
           0
         );
 
-        if (digits.length) {
+        if (count) {
           tl.to(
-            digits,
+            count,
             {
-              yPercent: "-=110",
-              duration: 0.55,
-              ease: "virelanceInOut",
+              opacity: 0,
+              duration: 0.4,
+              ease: "virelanceEase",
             },
             0
           );
@@ -373,18 +375,21 @@ export function VirelancePreloader({
         const dt = flow.t ? Math.min(0.05, (now - flow.t) / 1000) : 0;
         flow.t = now;
 
+        const elapsed = (now - startedAt) / 1000;
+        const assets = elapsed > minDuration + 1.5 ? 1 : assetProgress();
+
         const raw = Math.min(
           1,
-          (now - startedAt) / 1000 / (counterEnd() - 1 / FLOW_EASE),
-          assetProgress()
+          elapsed / (counterEnd() - 1 / FLOW_EASE),
+          assets
         );
         flow.v = reduced
           ? raw
           : flow.v + (raw - flow.v) * (1 - Math.exp(-dt * FLOW_EASE));
 
-        const frac = (now - startedAt) / 1000 / minDuration;
+        const frac = elapsed / minDuration;
         const due = STEP_AT.filter((at) => frac >= at).length;
-        const step = Math.min(due, Math.floor(assetProgress() * STEPS + 1e-6));
+        const step = Math.min(due, Math.floor(assets * STEPS + 1e-6));
         const want = step / STEPS;
         const settled = !follow || !follow.isActive();
 
@@ -419,11 +424,12 @@ export function VirelancePreloader({
         if (exitTl) exitTl.kill();
         exitTl = null;
         if (follow) follow.kill();
-        gsap.killTweensOf([gooState, clip, loader, mark, page]);
+        gsap.killTweensOf([gooState, clip, loader, mark, page, count]);
         root!.classList.add("is-loading");
         gsap.set(loader, { autoAlpha: 1 });
         loader!.classList.remove("is-done");
         gsap.set(page, { opacity: reduced ? 1 : 0 });
+        if (count) gsap.set(count, { opacity: 1 });
 
         gooState.blobs = 0;
         clip.r = 0;

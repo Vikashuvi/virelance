@@ -2,6 +2,7 @@ import Link from "next/link";
 import "./WhatWeDoSection.css";
 
 interface ServiceItem {
+  num: string;
   titleLine1: string;
   titleLine2: string;
   tags: [string, string];
@@ -13,62 +14,68 @@ interface ServiceItem {
 
 const SERVICES: ServiceItem[] = [
   {
-    titleLine1: "Paid Media &",
-    titleLine2: "Acquisition",
-    tags: ["Strategy", "Performance"],
-    subtitle: "Full-Funnel Revenue Scaling",
+    num: "01",
+    titleLine1: "Custom Software",
+    titleLine2: "Development",
+    tags: ["Custom", "Architecture"],
+    subtitle: "Tailored to Your Business Processes",
     description:
-      "Precision media buying across Meta, Google, and TikTok engineered to lower acquisition costs and compound profitable return on ad spend.",
+      "We design and develop software tailored to your business processes, operational challenges and industry requirements. Every solution is planned around your specific needs.",
     image: "/images/hero/campaign-1.jpg",
     href: "#contact",
   },
   {
-    titleLine1: "Brand Strategy",
-    titleLine2: "& Identity",
-    tags: ["Positioning", "Creative"],
-    subtitle: "Category-Defining Storytelling",
+    num: "02",
+    titleLine1: "Web Application",
+    titleLine2: "Development",
+    tags: ["Web", "Workflows"],
+    subtitle: "Responsive & Scalable Web Systems",
     description:
-      "Sharp market positioning, verbal identity, and visual systems that make your brand unmistakable in crowded feeds.",
+      "We build responsive, scalable and user-friendly web applications that help businesses manage information, automate workflows and deliver better digital experiences.",
     image: "/images/hero/campaign-2.jpg",
     href: "#contact",
   },
   {
-    titleLine1: "Content &",
-    titleLine2: "Short-Form",
-    tags: ["Production", "UGC"],
-    subtitle: "High-Velocity Social Engine",
+    num: "03",
+    titleLine1: "Mobile Application",
+    titleLine2: "Development",
+    tags: ["iOS & Android", "Mobile"],
+    subtitle: "Convenient Digital Experiences",
     description:
-      "Scroll-stopping creator videos, studio shoots, and iterative ad hooks tested weekly to keep creative fatigue at zero.",
+      "We develop mobile applications that connect your business with customers, employees and users through convenient digital experiences.",
     image: "/images/hero/campaign-4.jpg",
     href: "#contact",
   },
   {
-    titleLine1: "SEO & Organic",
-    titleLine2: "Growth",
-    tags: ["Technical", "Editorial"],
-    subtitle: "Compounding Search Authority",
+    num: "04",
+    titleLine1: "ERP & Business",
+    titleLine2: "Management",
+    tags: ["ERP", "Operations"],
+    subtitle: "Integrated Management Systems",
     description:
-      "Search architecture and editorial authority programs built to capture high-intent demand without paying for every click.",
+      "We create integrated management systems that help organisations manage daily operations, improve coordination and access important business information.",
     image: "/images/hero/campaign-5.jpg",
     href: "#contact",
   },
   {
-    titleLine1: "Conversion &",
-    titleLine2: "Web UX",
-    tags: ["Design", "Optimization"],
-    subtitle: "Landing Pages Built to Convert",
+    num: "05",
+    titleLine1: "SaaS Product",
+    titleLine2: "Development",
+    tags: ["SaaS", "Scalable"],
+    subtitle: "From Planning to Production",
     description:
-      "High-converting landing experiences, rapid A/B experimentation, and funnel diagnostics that turn traffic into pipeline.",
+      "From product planning to development, we help transform ideas into functional software products designed for long-term use and scalability.",
     image: "/images/hero/campaign-3.jpg",
     href: "#contact",
   },
   {
-    titleLine1: "Lifecycle &",
-    titleLine2: "Retention",
-    tags: ["Automation", "CRM"],
-    subtitle: "LTV & Repeat Purchase Loops",
+    num: "06",
+    titleLine1: "Software Maintenance",
+    titleLine2: "& Support",
+    tags: ["Support", "Reliability"],
+    subtitle: "Ongoing Technical Partnership",
     description:
-      "Segmented email and SMS flows that nurture leads, recover abandoned intent, and maximize customer lifetime value.",
+      "We provide ongoing technical support, improvements and software updates to help your digital systems remain useful as your requirements evolve.",
     image: "/images/hero/campaign-6.jpg",
     href: "#contact",
   },
@@ -82,12 +89,12 @@ export function WhatWeDoSection() {
     >
       {/* Section Heading */}
       <div className="mx-auto max-w-[1180px] px-6 sm:px-10">
-        <div className="mb-14 max-w-sm sm:mb-20">
+        <div className="mb-14 max-w-2xl sm:mb-20">
           <p className="mb-3 font-sans text-xs font-bold uppercase tracking-[0.14em] text-purple-600">
-            Our Capabilities
-          </p>
-          <h2 className="font-sans text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-5xl">
             What We Do
+          </p>
+          <h2 className="font-sans text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-5xl">
+            Technology Solutions That Make Business Simpler.
           </h2>
         </div>
       </div>
@@ -95,35 +102,39 @@ export function WhatWeDoSection() {
       {/* 6 Interactive Service Rows */}
       <div role="list" className="w-full border-t border-border-subtle">
         {SERVICES.map((service) => (
-          <div key={service.titleLine1 + service.titleLine2} role="listitem">
+          <div key={service.num} role="listitem">
             <Link
               href={service.href}
               className="wwd_row block w-full border-b border-border-subtle py-9 text-foreground sm:py-10"
             >
               <div className="mx-auto max-w-[1180px] px-6 sm:px-10">
-                <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end lg:gap-12">
-                  {/* Left Group: Tag Pills + 2-Line Title */}
-                  <div className="flex flex-col items-start gap-6 lg:flex-1 lg:flex-row lg:items-end lg:gap-16">
-                    <div className="order-2 flex shrink-0 items-center gap-2.5 lg:order-1">
-                      {service.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="wwd_tag inline-flex items-center justify-center rounded-lg bg-surface-elevated px-4 py-2.5 font-sans text-xs font-semibold text-foreground"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+                <div className="flex flex-col items-start gap-6 lg:grid lg:grid-cols-[250px_1fr_340px] lg:items-end lg:gap-10">
+                  {/* Column 1: Tag Pills */}
+                  <div className="order-2 flex shrink-0 items-center gap-2.5 lg:order-1">
+                    {service.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="wwd_tag inline-flex items-center justify-center rounded-lg bg-surface-elevated px-4 py-2.5 font-sans text-xs font-semibold text-foreground"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
 
-                    <h3 className="order-1 font-sans text-3xl font-bold leading-[1.08] tracking-[-0.025em] sm:text-4xl lg:order-2">
+                  {/* Column 2: Number + 2-Line Title */}
+                  <div className="order-1 lg:order-2">
+                    <span className="mb-1.5 block font-mono text-xs font-semibold opacity-60">
+                      {service.num}.
+                    </span>
+                    <h3 className="font-sans text-3xl font-bold leading-[1.08] tracking-[-0.025em] sm:text-4xl">
                       {service.titleLine1}
                       <br />
                       {service.titleLine2}
                     </h3>
                   </div>
 
-                  {/* Right Column: Subtitle + Hover-Revealed Paratext & Image */}
-                  <div className="w-full lg:w-[330px] lg:shrink-0">
+                  {/* Column 3: Subtitle + Hover-Revealed Paratext & Image */}
+                  <div className="order-3 w-full">
                     <p className="font-sans text-base font-semibold tracking-tight">
                       {service.subtitle}
                     </p>

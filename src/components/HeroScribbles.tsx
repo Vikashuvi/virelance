@@ -1,28 +1,34 @@
-export function LeftHeadlineTicks({ className = "" }: { className?: string }) {
+export function LeftHeadlineAccent({ className = "" }: { className?: string }) {
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 36 32"
+      viewBox="0 0 38 38"
       fill="none"
-      className={`h-7 w-8 text-[#14121D] ${className}`}
+      className={`h-7 w-7 text-purple-600/80 ${className}`}
     >
       <path
-        d="M8 23 C11 16 15 10 20 5"
+        d="M11 26 C12 18 15 12 19 6"
         stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"
       />
       <path
-        d="M15 24 C18 19 22 15 28 11"
+        d="M18 28 C21 22 25 18 31 15"
         stroke="currentColor"
         strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M6 17 C9 15 12 13 14 10"
+        stroke="currentColor"
+        strokeWidth="1.8"
         strokeLinecap="round"
       />
     </svg>
   );
 }
 
-export function ElevateBrandScribble({
+export function BuiltToScaleScribble({
   className = "",
 }: {
   className?: string;
@@ -34,70 +40,31 @@ export function ElevateBrandScribble({
     >
       <p
         style={{ fontFamily: "var(--font-scribble), cursive" }}
-        className="ml-3 rotate-[22deg] text-center text-xl font-semibold leading-[0.95] text-[#14121D] sm:text-2xl"
+        className="ml-2 rotate-[14deg] text-center text-xl font-semibold leading-[0.95] text-[#14121D] sm:text-2xl"
       >
-        Elevate
+        Tailored
         <br />
-        your brand
+        for you
       </p>
       <svg
-        viewBox="0 0 92 66"
+        viewBox="0 0 88 64"
         fill="none"
-        className="-mt-1 h-14 w-20 text-[#14121D]"
+        className="-mt-1 h-12 w-16 text-[#14121D]"
       >
         <path
-          d="M8 8 C38 8 68 20 68 54"
+          d="M10 6 C36 8 58 24 56 52"
           stroke="currentColor"
-          strokeWidth="1.9"
+          strokeWidth="1.85"
           strokeLinecap="round"
         />
         <path
-          d="M57 44 L68 56 L79 44"
+          d="M46 43 L56 54 L66 43"
           stroke="currentColor"
-          strokeWidth="1.9"
+          strokeWidth="1.85"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
       </svg>
-    </div>
-  );
-}
-
-export function CtaPointerScribble({
-  className = "",
-}: {
-  className?: string;
-}) {
-  return (
-    <div
-      aria-hidden="true"
-      className={`pointer-events-none select-none flex flex-col items-start ${className}`}
-    >
-      <svg
-        viewBox="0 0 46 30"
-        fill="none"
-        className="ml-7 h-6 w-10 text-[#14121D]"
-      >
-        <path
-          d="M6 4 C10 17 22 22 39 20"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        />
-        <path
-          d="M32 14 L40 20 L33 26"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <span
-        style={{ fontFamily: "var(--font-scribble), cursive" }}
-        className="-mt-1 rotate-[24deg] text-xl font-semibold leading-none text-[#14121D] sm:text-[1.35rem]"
-      >
-        Free audit
-      </span>
     </div>
   );
 }

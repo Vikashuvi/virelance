@@ -1,0 +1,10 @@
+.svc_img_wrap {
+  border-radius: 4%;
+  overflow: hidden;
+  transition: border-radius 0.55s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.svc_card:hover .svc_img_wrap,
+.svc_card:focus-within .svc_img_wrap {
+  border-radius: 50%;
+}

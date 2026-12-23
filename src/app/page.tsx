@@ -1,55 +1,57 @@
-import Link from "next/link";
+import { Button } from "@/components/ui/Button";
 import { ZeroFrameChrome } from "@/components/ZeroFrameChrome";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { CircularGallery } from "@/components/CircularGallery";
+import { IntroductionSection } from "@/components/IntroductionSection";
 import { WhatWeDoSection } from "@/components/WhatWeDoSection";
+import { OurProductsSection } from "@/components/OurProductsSection";
+import { CtaSection } from "@/components/CtaSection";
+import { Footer } from "@/components/Footer";
 import {
-  CtaPointerScribble,
-  ElevateBrandScribble,
-  LeftHeadlineTicks,
+  BuiltToScaleScribble,
+  LeftHeadlineAccent,
 } from "@/components/HeroScribbles";
 
 const CAMPAIGN_ITEMS = [
-  { image: "/images/hero/campaign-1.jpg", text: "Commerce" },
-  { image: "/images/hero/campaign-2.jpg", text: "Footwear" },
-  { image: "/images/hero/campaign-3.jpg", text: "Hardware" },
-  { image: "/images/hero/campaign-4.jpg", text: "Editorial" },
-  { image: "/images/hero/campaign-5.jpg", text: "Hospitality" },
-  { image: "/images/hero/campaign-6.jpg", text: "Fashion" },
+  { image: "/images/hero/campaign-1.jpg", text: "Custom Software" },
+  { image: "/images/hero/campaign-2.jpg", text: "Web Apps" },
+  { image: "/images/hero/campaign-3.jpg", text: "Mobile Apps" },
+  { image: "/images/hero/campaign-4.jpg", text: "School ERP" },
+  { image: "/images/hero/campaign-5.jpg", text: "SaaS Products" },
+  { image: "/images/hero/campaign-6.jpg", text: "Support" },
 ];
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden bg-[#EAE7F3]">
+    <div className="relative min-h-screen w-full bg-white">
       <ZeroFrameChrome />
 
-      <main>
-        <div className="flex min-h-screen flex-col justify-between pt-[72px] pb-10 sm:pt-[84px] sm:pb-12">
+      <SmoothScrollProvider>
+        <main>
+        {/* Hero Section */}
+        <div className="flex min-h-screen flex-col justify-between bg-[#EAE7F3] pt-[72px] pb-10 sm:pt-[84px] sm:pb-12">
           {/* Top Hero Copy + Scribbles */}
-          <section className="mx-auto flex w-full max-w-5xl flex-col items-center px-6 pt-3 text-center sm:pt-5">
-            {/* Announcement Pill */}
-            <div className="mb-5 inline-flex items-center rounded-full bg-purple-100 px-4 py-1.5">
-              <span className="font-sans text-xs font-semibold text-purple-700">
-                Trusted by 100+ high-growth brands
-              </span>
-            </div>
-
+          <section className="mx-auto flex w-full max-w-5xl flex-col items-center px-6 pt-6 text-center sm:pt-8">
             {/* Headline + Well-Spaced Hand-Drawn Scribbles */}
             <div className="relative mx-auto flex w-full max-w-3xl items-center justify-center">
-              <LeftHeadlineTicks className="absolute -bottom-3 -left-2 hidden md:block lg:-left-10" />
+              <LeftHeadlineAccent className="absolute -top-2 left-4 hidden md:block lg:left-2" />
 
               <h1 className="font-sans text-4xl font-extrabold leading-[1.06] tracking-[-0.035em] text-foreground sm:text-6xl lg:text-[4rem]">
-                Engage Audiences
+                Turning Vision
                 <br />
-                with <span className="text-purple-600">Bold Creative</span>
+                Into <span className="text-purple-600">Technology.</span>
               </h1>
 
-              <ElevateBrandScribble className="absolute -bottom-8 -right-4 hidden md:flex lg:-right-14" />
+              <BuiltToScaleScribble className="absolute -bottom-8 -right-4 hidden md:flex lg:-right-12" />
             </div>
 
             {/* IM Fell DW Pica Paratext */}
-            <p className="mt-5 max-w-xl font-serif text-lg leading-relaxed text-muted-foreground sm:text-[1.15rem]">
-              Boost your brand with high-impact creative and precision growth
-              engineering. Our team is ready to propel your pipeline forward.
+            <p className="mt-5 max-w-2xl font-serif text-lg leading-relaxed text-muted-foreground sm:text-[1.15rem]">
+              We build custom software solutions and ready-to-use digital
+              products that help businesses solve problems, simplify operations
+              and grow with confidence. From industry-specific software and web
+              applications to School ERP systems, we turn your requirements into
+              practical technology solutions.
             </p>
           </section>
 
@@ -62,30 +64,34 @@ export default function Home() {
               scrollSpeed={2}
               scrollEase={0.06}
               autoScrollSpeed={0.018}
-              className="h-[290px] sm:h-[350px] lg:h-[390px]"
+              className="h-[270px] sm:h-[320px] lg:h-[350px]"
             />
           </section>
 
-          {/* Bottom Dashed-Ring CTA + Pointer Scribble */}
+          {/* Bottom Single CTA */}
           <section className="mx-auto flex w-full max-w-4xl items-center justify-center px-6 pt-1">
-            <div className="relative inline-flex items-center justify-center">
-              <CtaPointerScribble className="absolute -left-28 top-1 hidden sm:flex" />
-
-              <div className="rounded-full border border-dashed border-purple-400 p-1.5">
-                <Link
-                  href="#contact"
-                  className="inline-flex h-11 items-center justify-center rounded-full bg-purple-600 px-8 font-sans text-sm font-semibold text-white transition-colors hover:bg-purple-700"
-                >
-                  Get Started
-                </Link>
-              </div>
-            </div>
+            <Button href="#contact" variant="primary" size="md" className="px-8">
+              Discuss Your Project
+            </Button>
           </section>
         </div>
 
-        {/* Formix-Inspired Interactive Services Section */}
+        {/* Scroll-Reveal Introduction Section */}
+        <IntroductionSection />
+
+        {/* Formix-Inspired Interactive What We Do Section (6 Rows) */}
         <WhatWeDoSection />
+
+        {/* Relab-Inspired Our Products Carousel */}
+        <OurProductsSection />
+
+        {/* Relab-Style Purple Gradient CTA Banner */}
+        <CtaSection />
       </main>
+
+        {/* AWSMD-Style Atmospheric Gradient Footer */}
+        <Footer />
+      </SmoothScrollProvider>
     </div>
   );
 }

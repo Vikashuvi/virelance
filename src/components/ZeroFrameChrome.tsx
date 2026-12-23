@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/Button";
 
 const NAV_LINKS = [
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
-  { label: "Approach", href: "#approach" },
+  { label: "Introduction", href: "/#introduction" },
+  { label: "Services", href: "/services" },
+  { label: "Products", href: "/#products" },
   { label: "Design System", href: "/design-system" },
 ];
 
@@ -120,8 +121,8 @@ export function ZeroFrameChrome() {
 
   useEffect(() => {
     const update = () => {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
+      const w = document.documentElement.clientWidth || window.innerWidth;
+      const h = document.documentElement.clientHeight || window.innerHeight;
       const rect = capsuleRef.current?.getBoundingClientRect();
       const left = rect ? rect.left : Math.max(28, (w - 1100) / 2);
       const right = rect ? rect.right : Math.min(w - 28, (w + 1100) / 2);
@@ -151,7 +152,7 @@ export function ZeroFrameChrome() {
         aria-hidden="true"
         viewBox={viewBox}
         preserveAspectRatio="none"
-        className="pointer-events-none fixed inset-0 z-40 h-dvh w-screen overflow-hidden"
+        className="pointer-events-none fixed inset-0 z-40 h-full w-full overflow-hidden"
       >
         {pathD && <path d={pathD} fill="#FFFFFF" fillRule="nonzero" />}
         {borderD && (
@@ -168,7 +169,7 @@ export function ZeroFrameChrome() {
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex h-[58px] justify-center px-6 pt-[8px] sm:px-12">
         <div
           ref={capsuleRef}
-          className="pointer-events-auto flex h-[50px] w-full max-w-[1100px] items-center justify-between gap-4 py-2 pl-5 pr-2"
+          className="pointer-events-auto flex h-[50px] w-full max-w-[1100px] items-center justify-between gap-4 py-2 pl-5 pr-3.5 sm:pl-6 sm:pr-4"
         >
           {/* Left: Logo + Inline Navigation */}
           <div className="flex items-center gap-7">
@@ -201,20 +202,14 @@ export function ZeroFrameChrome() {
             </nav>
           </div>
 
-          {/* Right: Dual Pill Actions */}
+          {/* Right: Unified Pill Actions */}
           <div className="hidden items-center gap-2 md:flex">
-            <Link
-              href="#audit"
-              className="inline-flex h-[34px] items-center justify-center rounded-full border border-border-subtle bg-white px-4 font-sans text-[13px] font-semibold text-foreground transition-colors hover:bg-surface"
-            >
+            <Button href="#audit" variant="secondary" size="sm">
               Book a call
-            </Link>
-            <Link
-              href="#contact"
-              className="inline-flex h-[34px] items-center justify-center rounded-full bg-purple-600 px-4 font-sans text-[13px] font-semibold text-white transition-colors hover:bg-purple-700"
-            >
+            </Button>
+            <Button href="#contact" variant="primary" size="sm">
               Start a project
-            </Link>
+            </Button>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -254,20 +249,22 @@ export function ZeroFrameChrome() {
               ))}
             </nav>
             <div className="mt-3 flex flex-col gap-2 border-t border-border-subtle pt-3">
-              <Link
+              <Button
                 href="#audit"
+                variant="secondary"
+                size="md"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex h-10 items-center justify-center rounded-full border border-border-subtle bg-white px-4 font-sans text-sm font-semibold text-foreground"
               >
                 Book a call
-              </Link>
-              <Link
+              </Button>
+              <Button
                 href="#contact"
+                variant="primary"
+                size="md"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex h-10 items-center justify-center rounded-full bg-purple-600 px-4 font-sans text-sm font-semibold text-white"
               >
                 Start a project
-              </Link>
+              </Button>
             </div>
           </div>
         )}
