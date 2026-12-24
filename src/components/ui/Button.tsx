@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { TransitionLink } from "@/components/PageTransition";
+import Link from "next/link";
 
 type ButtonVariant = "primary" | "secondary" | "inverted";
 type ButtonSize = "sm" | "md";
@@ -28,7 +28,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
     "bg-purple-600 text-white hover:bg-purple-700 border border-transparent",
   secondary:
-    "bg-white text-foreground border border-border-subtle hover:bg-surface-elevated",
+    "bg-surface text-foreground border border-border-subtle hover:bg-surface-elevated",
   inverted:
     "bg-white text-[#14121D] border border-transparent hover:bg-purple-50",
 };
@@ -50,14 +50,14 @@ export function Button(props: LinkButtonProps | NativeButtonProps) {
 
   if ("href" in props && props.href !== undefined) {
     return (
-      <TransitionLink
+      <Link
         href={props.href}
         onClick={props.onClick}
         tabIndex={props.tabIndex}
         className={classes}
       >
         {children}
-      </TransitionLink>
+      </Link>
     );
   }
 

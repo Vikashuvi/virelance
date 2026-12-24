@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { TransitionLink } from "@/components/PageTransition";
+import Link from "next/link";
 
 interface ProductListingItem {
   id: string;
@@ -79,7 +79,7 @@ export function StripeProductListing() {
   return (
     <section
       id="product-lineup"
-      className="w-full overflow-hidden border-t border-border-subtle bg-white py-20 sm:py-28"
+      className="w-full overflow-hidden border-t border-border-subtle bg-background py-20 sm:py-28"
     >
       <div className="mx-auto max-w-[1180px] px-6 sm:px-10">
         {/* Top 2-Column Header (Stripe-style) */}
@@ -158,13 +158,13 @@ export function StripeProductListing() {
                 <p className="mt-4 font-serif text-[15px] leading-relaxed text-muted-foreground">
                   {item.description}
                 </p>
-                <TransitionLink
+                <Link
                   href="/contact"
-                  className="mt-2.5 inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-purple-600 transition-colors hover:text-purple-700"
+                  className="mt-2.5 inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-purple-400 transition-colors hover:text-purple-300"
                 >
                   <span>{item.cta}</span>
                   <span aria-hidden="true">›</span>
-                </TransitionLink>
+                </Link>
               </article>
             ))}
           </div>

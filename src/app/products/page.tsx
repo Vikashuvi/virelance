@@ -18,13 +18,13 @@ const PRODUCT_GALLERY_ITEMS = [
 
 export default function ProductsPage() {
   return (
-    <div className="relative min-h-screen w-full bg-white">
+    <div className="relative min-h-screen w-full bg-background">
       <ZeroFrameChrome />
 
       <SmoothScrollProvider>
         <main>
           {/* Moved CircularGallery Hero Section */}
-          <div className="flex min-h-screen flex-col justify-between bg-[#EAE7F3] pt-[72px] pb-10 sm:pt-[84px] sm:pb-12">
+          <div className="flex min-h-screen flex-col justify-between bg-background pt-[72px] pb-10 sm:pt-[84px] sm:pb-12">
             <section className="mx-auto flex w-full max-w-5xl flex-col items-center px-6 pt-6 text-center sm:pt-8">
               <div className="relative mx-auto flex w-full max-w-4xl items-center justify-center">
                 <h1 className="font-sans text-4xl font-extrabold leading-[1.06] tracking-[-0.035em] text-foreground sm:text-5xl lg:text-[3.5rem]">

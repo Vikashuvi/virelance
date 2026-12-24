@@ -1,89 +1,49 @@
 "use client";
 
-import { useRef } from "react";
-import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import GradientASCII from "@/components/GradientASCII";
 
 export function AboutHero() {
-  const heroRef = useRef<HTMLElement>(null);
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    const el = heroRef.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const rect = el.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-
-    const mx = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-    const my = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
-
-    el.style.setProperty("--mx", mx.toFixed(4));
-    el.style.setProperty("--my", my.toFixed(4));
-  };
-
-  const handlePointerLeave = () => {
-    const el = heroRef.current;
-    if (!el) return;
-    el.style.setProperty("--mx", "0.5");
-    el.style.setProperty("--my", "0.5");
-  };
-
   return (
     <section
-      ref={heroRef}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      style={
-        {
-          "--mx": "0.5",
-          "--my": "0.5",
-        } as React.CSSProperties
-      }
-      className="relative flex min-h-[calc(100dvh-16px)] w-full flex-col justify-between overflow-hidden bg-white px-6 pt-28 pb-12 sm:px-10 sm:pt-36 sm:pb-16"
+      id="about-hero"
+      className="relative flex min-h-[calc(100dvh-16px)] w-full flex-col justify-between overflow-hidden bg-background px-6 pt-28 pb-12 sm:px-10 sm:pt-36 sm:pb-16"
     >
-      <div className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col justify-between">
-        {/* Center Oversized Display Title + Cursor-Following Image */}
+      {/* Interactive Purple GradientASCII Backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[540px] sm:h-[640px]"
+      >
+        <GradientASCII
+          lightMode={false}
+          colors={["#7c3aed", "#a78bfa", "#5b21b6", "#c4b5fd"]}
+          shape="horizon"
+          characters=" =+xX0S8#@"
+          cellSize={11}
+          density={0.75}
+          glyphOpacity={0.42}
+          gradientOpacity={0.55}
+          glow={0.12}
+          depthOfField={0}
+          flicker={0.2}
+          softness={0.5}
+          scale={1}
+          flow={0.5}
+          speed={1}
+          grain={0.08}
+          scrambleRadius={0.1}
+          mouseInteraction={true}
+          clickEffect="wave"
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 flex-col justify-between">
+        {/* Center Oversized Display Title */}
         <div className="relative my-auto flex flex-col items-center justify-center py-10 text-center select-none sm:py-14">
-          {/* Line 1 (Behind floating image) */}
-          <h1 className="relative z-0 font-sans text-[clamp(2.25rem,10.5vw,9.5rem)] font-bold uppercase leading-[0.94] tracking-[-0.03em] text-[#9E99B0]">
+          <h1 className="font-sans text-[clamp(2.25rem,10.5vw,9.5rem)] font-bold uppercase leading-[0.94] tracking-[-0.03em] text-white">
             Building
+            <span className="-mt-1 block sm:-mt-3">Technology</span>
           </h1>
-
-          {/* Floating Cursor-Following Image */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center"
-          >
-            <div
-              className="w-[180px] overflow-hidden sm:w-[220px] md:w-[260px] lg:w-[300px]"
-              style={{
-                transform:
-                  "translate(calc((var(--mx, 0.5) - 0.5) * 180%), calc((var(--my, 0.5) - 0.5) * 90%))",
-                transition: "transform 0.2s ease-out",
-                willChange: "transform",
-              }}
-            >
-              <div className="relative aspect-[1.26/1] w-full bg-surface-elevated">
-                <Image
-                  src="/images/hero/campaign-2.jpg"
-                  alt=""
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 180px, (max-width: 1024px) 260px, 300px"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Line 2 (Above image with difference blend) */}
-          <div
-            aria-hidden="true"
-            className="relative z-20 -mt-1 font-sans text-[clamp(2.25rem,10.5vw,9.5rem)] font-bold uppercase leading-[0.94] tracking-[-0.03em] text-white mix-blend-difference sm:-mt-3"
-          >
-            Technology
-          </div>
           <span className="sr-only">
             Building Technology Around Real-World Needs.
           </span>

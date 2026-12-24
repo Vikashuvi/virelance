@@ -15,13 +15,13 @@ export function Navbar() {
 
   return (
     <header className="relative z-20 flex w-full justify-center px-4 sm:px-8">
-      {/* Centered White Notched Tab (Zero.inc style) */}
-      <div className="relative flex h-14 w-full max-w-5xl items-center justify-between gap-4 rounded-b-[22px] bg-white px-5 sm:h-16 sm:px-7">
+      {/* Centered Black Notched Tab */}
+      <div className="relative flex h-14 w-full max-w-5xl items-center justify-between gap-4 rounded-b-[22px] bg-[#07070A] px-5 sm:h-16 sm:px-7">
         {/* Left Concave Fillet */}
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
-          className="pointer-events-none absolute -left-6 top-0 hidden h-6 w-6 text-white sm:block"
+          className="pointer-events-none absolute -left-6 top-0 hidden h-6 w-6 text-[#07070A] sm:block"
         >
           <path d="M0 0 A24 24 0 0 1 24 24 L24 0 Z" fill="currentColor" />
         </svg>
@@ -30,7 +30,7 @@ export function Navbar() {
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
-          className="pointer-events-none absolute -right-6 top-0 hidden h-6 w-6 text-white sm:block"
+          className="pointer-events-none absolute -right-6 top-0 hidden h-6 w-6 text-[#07070A] sm:block"
         >
           <path d="M0 24 A24 24 0 0 1 24 0 L0 0 Z" fill="currentColor" />
         </svg>
@@ -46,7 +46,7 @@ export function Navbar() {
             <img
               src="/images/virelance-logo.svg"
               alt="Virelance"
-              className="h-6 w-auto sm:h-7"
+              className="h-6 w-auto brightness-0 invert sm:h-7"
             />
           </Link>
 
@@ -70,7 +70,7 @@ export function Navbar() {
         <div className="hidden items-center gap-2 md:flex">
           <Link
             href="#audit"
-            className="inline-flex h-9 items-center justify-center rounded-full border border-border-subtle bg-white px-4 font-sans text-xs font-semibold text-foreground transition-colors hover:bg-surface"
+            className="inline-flex h-9 items-center justify-center rounded-full border border-border-subtle bg-surface px-4 font-sans text-xs font-semibold text-foreground transition-colors hover:bg-surface-elevated"
           >
             Book a call
           </Link>
@@ -89,7 +89,7 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-menu"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-subtle bg-white font-sans text-sm font-semibold text-foreground md:hidden"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-subtle bg-surface font-sans text-sm font-semibold text-foreground md:hidden"
         >
           {mobileOpen ? "✕" : "☰"}
         </button>
@@ -99,7 +99,7 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-nav-menu"
-          className="absolute left-4 right-4 top-16 z-30 rounded-2xl border border-border-subtle bg-white p-4 shadow-sm md:hidden"
+          className="absolute left-4 right-4 top-16 z-30 rounded-2xl border border-border-subtle bg-surface p-4 shadow-sm md:hidden"
         >
           <nav
             aria-label="Mobile navigation"
@@ -120,7 +120,7 @@ export function Navbar() {
             <Link
               href="#audit"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex h-10 items-center justify-center rounded-full border border-border-subtle bg-white px-4 font-sans text-sm font-semibold text-foreground"
+              className="inline-flex h-10 items-center justify-center rounded-full border border-border-subtle bg-surface-elevated px-4 font-sans text-sm font-semibold text-foreground"
             >
               Book a call
             </Link>

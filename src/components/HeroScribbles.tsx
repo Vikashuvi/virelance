@@ -10,14 +10,14 @@ export function LoopArrowScribble({
     >
       <span
         style={{ fontFamily: "var(--font-scribble), cursive" }}
-        className="rotate-[10deg] text-2xl font-semibold leading-none text-[#14121D] sm:text-3xl"
+        className="rotate-[10deg] text-2xl font-semibold leading-none text-foreground sm:text-3xl"
       >
         Built to scale
       </span>
       <svg
         viewBox="0 0 112 88"
         fill="none"
-        className="mt-1 h-20 w-28 text-[#14121D] sm:h-24 sm:w-32"
+        className="mt-1 h-20 w-28 text-foreground sm:h-24 sm:w-32"
       >
         {/* Organic hand-drawn loop-arrow pointing down-left toward the gallery */}
         <path

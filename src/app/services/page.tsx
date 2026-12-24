@@ -84,7 +84,7 @@ const SERVICE_CARDS: ServiceCard[] = [
 
 export default function ServicesPage() {
   return (
-    <div className="relative min-h-screen w-full bg-white">
+    <div className="relative min-h-screen w-full bg-background">
       <ZeroFrameChrome />
 
       <SmoothScrollProvider>
@@ -119,7 +119,7 @@ export default function ServicesPage() {
                 {/* Right: Email Pill + Primary Button */}
                 <form
                   action="/contact"
-                  className="flex w-full max-w-md flex-col gap-2 rounded-2xl bg-white p-2 sm:flex-row sm:items-center sm:gap-0 sm:rounded-full sm:p-1.5"
+                  className="flex w-full max-w-md flex-col gap-2 rounded-2xl border border-border-subtle bg-surface-elevated p-2 sm:flex-row sm:items-center sm:gap-0 sm:rounded-full sm:p-1.5"
                 >
                   <label htmlFor="services-hero-email" className="sr-only">
                     Work email address
@@ -128,7 +128,7 @@ export default function ServicesPage() {
                     id="services-hero-email"
                     type="email"
                     placeholder="Type your email address"
-                    className="h-10 min-w-0 flex-1 bg-transparent px-4 font-sans text-sm text-[#14121D] placeholder:text-muted-foreground focus:outline-none sm:h-auto"
+                    className="h-10 min-w-0 flex-1 bg-transparent px-4 font-sans text-sm text-foreground placeholder:text-muted-foreground focus:outline-none sm:h-auto"
                   />
                   <Button type="submit" variant="primary" size="md" className="w-full sm:w-auto">
                     Get Started
@@ -139,12 +139,12 @@ export default function ServicesPage() {
           </section>
 
           {/* Formix-Style Services Grid Section */}
-          <section className="w-full bg-white py-20 sm:py-28">
+          <section className="w-full bg-background py-20 sm:py-28">
             <div className="mx-auto max-w-[1180px] px-6 sm:px-10">
               {/* Header Row */}
               <div className="mb-14 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
                 <div>
-                  <span className="mb-4 inline-flex items-center rounded-lg border border-border-subtle bg-white px-3.5 py-1.5 font-sans text-xs font-semibold text-foreground">
+                  <span className="mb-4 inline-flex items-center rounded-lg border border-border-subtle bg-surface-elevated px-3.5 py-1.5 font-sans text-xs font-semibold text-foreground">
                     Services
                   </span>
                   <h2 className="max-w-xl font-sans text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-foreground sm:text-5xl">

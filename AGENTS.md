@@ -23,9 +23,9 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 Read `DESIGN_SYSTEM.md` before creating or editing any UI, page, or component.
 
 1. **Color Palette**:
-   - **Purple 600 (`#7C3AED`)** is the primary brand color (with `#6D28D9` for hover/accessible text and `#F5F3FF`/`#EDE9FE` for subtle tints).
-   - **White (`#FFFFFF`)** is the primary canvas/background (with `#F7F6FA` for elevated card surfaces).
-   - **Black (`#07070A` / `#14121D`)** is used **sparingly** (primarily for typography ink, hairline borders, and isolated contrast elements such as the `#121212`/`#f2f2ef` initial preloader). Do not default to black/dark backgrounds.
+   - **Purple 600 (`#7C3AED`)** is the primary brand color (with `#6D28D9` for hover, `#C4B5FD` for accessible purple text on dark, and `#F5F3FF`/`#EDE9FE` for subtle light tints).
+   - **Black (`#07070A`)** is the primary canvas/background (with `#111116` and `#1A1A23` for elevated card surfaces).
+   - **White (`#FFFFFF`)** is used for primary typography ink, high-contrast highlights, and reversed elements. Do not default to white/light backgrounds.
    - Do not introduce unapproved brand colors.
 2. **No Gradients (Anti-Slop Rule)**:
    - **Strictly forbidden**: `linear-gradient`, `radial-gradient`, `conic-gradient`, `bg-gradient-*`, `bg-linear-*`, and decorative blurred glow blobs (`blur-3xl` orbs).

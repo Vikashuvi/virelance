@@ -85,7 +85,7 @@ export function WhatWeDoSection() {
   return (
     <section
       id="services"
-      className="w-full border-t border-border-subtle bg-white py-20 sm:py-28"
+      className="w-full border-t border-border-subtle bg-background py-20 sm:py-28"
     >
       {/* Section Heading */}
       <div className="mx-auto max-w-[1180px] px-6 sm:px-10">

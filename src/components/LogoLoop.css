@@ -1,0 +1,86 @@
+.vl-logo-loop {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.vl-logo-loop--fade {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+}
+
+.vl-logo-loop__track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  will-change: transform;
+  animation-name: vl-logo-loop-scroll-left;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.vl-logo-loop__track--right {
+  animation-name: vl-logo-loop-scroll-right;
+}
+
+.vl-logo-loop--pause:hover .vl-logo-loop__track {
+  animation-play-state: paused;
+}
+
+.vl-logo-loop__list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.vl-logo-loop__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.vl-logo-loop--scale .vl-logo-loop__item:hover {
+  transform: scale(1.06);
+}
+
+@keyframes vl-logo-loop-scroll-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes vl-logo-loop-scroll-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vl-logo-loop__track {
+    animation: none;
+  }
+}

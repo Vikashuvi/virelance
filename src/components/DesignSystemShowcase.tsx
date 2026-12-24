@@ -39,13 +39,13 @@ function VirelanceLockup({
 }
 
 export function DesignSystemShowcase() {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === "dark") {
-      root.setAttribute("data-theme", "dark");
+    if (theme === "light") {
+      root.setAttribute("data-theme", "light");
     } else {
       root.removeAttribute("data-theme");
     }

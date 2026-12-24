@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { TransitionLink } from "@/components/PageTransition";
+import Link from "next/link";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -155,19 +155,19 @@ export function ZeroFrameChrome() {
 
   return (
     <>
-      {/* Fixed 8px White Viewport Frame + Notched Navbar Cutout */}
+      {/* Fixed 8px Black Viewport Frame + Notched Navbar Cutout */}
       <svg
         aria-hidden="true"
         viewBox={viewBox}
         preserveAspectRatio="none"
         className="pointer-events-none fixed inset-0 z-40 h-full w-full overflow-hidden"
       >
-        {pathD && <path d={pathD} fill="#FFFFFF" fillRule="nonzero" />}
+        {pathD && <path d={pathD} fill="#07070A" fillRule="nonzero" />}
         {borderD && (
           <path
             d={borderD}
             fill="none"
-            stroke="rgba(20, 18, 29, 0.07)"
+            stroke="rgba(255, 255, 255, 0.1)"
             strokeWidth="1"
           />
         )}
@@ -181,7 +181,7 @@ export function ZeroFrameChrome() {
         >
           {/* Left: Logo + Inline Navigation */}
           <div className="flex items-center gap-7">
-            <TransitionLink
+            <Link
               href="/"
               className="inline-flex shrink-0 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-600"
               aria-label="Virelance Home"
@@ -190,22 +190,22 @@ export function ZeroFrameChrome() {
               <img
                 src="/images/virelance-logo.svg"
                 alt="Virelance"
-                className="h-[22px] w-auto"
+                className="h-[22px] w-auto brightness-0 invert"
               />
-            </TransitionLink>
+            </Link>
 
             <nav
               aria-label="Primary navigation"
               className="hidden items-center gap-6 md:flex"
             >
               {NAV_LINKS.map((item) => (
-                <TransitionLink
+                <Link
                   key={item.label}
                   href={item.href}
-                  className="font-sans text-[13px] font-medium text-foreground/80 transition-colors hover:text-purple-600"
+                  className="font-sans text-[13px] font-medium text-foreground/80 transition-colors hover:text-purple-400"
                 >
                   {item.label}
-                </TransitionLink>
+                </Link>
               ))}
             </nav>
           </div>
@@ -226,7 +226,7 @@ export function ZeroFrameChrome() {
             aria-label={
               mobileOpen ? "Close navigation menu" : "Open navigation menu"
             }
-            className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border border-border-subtle bg-white text-foreground transition-colors hover:bg-surface md:hidden"
+            className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border border-border-subtle bg-surface text-foreground transition-colors hover:bg-surface-elevated md:hidden"
           >
             <svg
               aria-hidden="true"
@@ -266,7 +266,7 @@ export function ZeroFrameChrome() {
         <div
           id="mobile-nav-menu"
           aria-hidden={!mobileOpen}
-          className={`absolute left-4 right-4 top-[62px] z-50 origin-top rounded-2xl border border-border-subtle bg-white p-4 shadow-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:hidden ${
+          className={`absolute left-4 right-4 top-[62px] z-50 origin-top rounded-2xl border border-border-subtle bg-surface p-4 shadow-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:hidden ${
             mobileOpen
               ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
               : "pointer-events-none -translate-y-2 scale-[0.98] opacity-0"
@@ -277,15 +277,15 @@ export function ZeroFrameChrome() {
             className="flex flex-col gap-1.5"
           >
             {NAV_LINKS.map((item) => (
-              <TransitionLink
+              <Link
                 key={item.label}
                 href={item.href}
                 tabIndex={mobileOpen ? 0 : -1}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2 font-sans text-sm font-medium text-foreground transition-colors hover:bg-surface"
+                className="rounded-lg px-3 py-2 font-sans text-sm font-medium text-foreground transition-colors hover:bg-surface-elevated"
               >
                 {item.label}
-              </TransitionLink>
+              </Link>
             ))}
           </nav>
           <div className="mt-3 flex flex-col gap-2 border-t border-border-subtle pt-3">

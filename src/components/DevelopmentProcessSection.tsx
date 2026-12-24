@@ -43,7 +43,7 @@ export function DevelopmentProcessSection() {
   return (
     <section
       id="development-process"
-      className="w-full border-t border-border-subtle bg-white py-20 sm:py-28"
+      className="w-full border-t border-border-subtle bg-background py-20 sm:py-28"
     >
       <div className="mx-auto max-w-[1180px] px-6 sm:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">

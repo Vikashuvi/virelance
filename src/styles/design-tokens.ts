@@ -22,12 +22,12 @@ export const virelanceTokens = {
   },
   colors: {
     neutrals: [
-      { name: "Pure White", token: "--vl-white", hex: "#FFFFFF", role: "Primary canvas (dominant)" },
-      { name: "Alabaster", token: "--vl-alabaster", hex: "#F7F6FA", role: "Cards & elevated light surfaces" },
-      { name: "Soft Lilac Mist", token: "--vl-surface-light-elevated", hex: "#EEECF6", role: "Hover & subtle panel fills" },
-      { name: "Muted Slate", token: "--muted-foreground", hex: "#524E63", role: "Secondary paratext (WCAG AA+)" },
-      { name: "Deep Ink", token: "--vl-ink", hex: "#14121D", role: "Primary typography & high-contrast ink" },
-      { name: "Obsidian Black", token: "--vl-black", hex: "#07070A", role: "Sparingly used for bold accents" },
+      { name: "Obsidian Black", token: "--vl-black", hex: "#07070A", role: "Primary canvas (dominant)" },
+      { name: "Charcoal Surface", token: "--vl-surface-dark", hex: "#111116", role: "Cards & elevated dark surfaces" },
+      { name: "Slate Surface", token: "--vl-surface-dark-elevated", hex: "#1A1A23", role: "Hover & subtle panel fills" },
+      { name: "Muted Lavender", token: "--muted-foreground", hex: "#B2AEC4", role: "Secondary paratext (WCAG AA+ on black)" },
+      { name: "Pure White", token: "--vl-white", hex: "#FFFFFF", role: "Primary typography & high-contrast ink" },
+      { name: "Deep Ink", token: "--vl-ink", hex: "#14121D", role: "Reversed typography on light surfaces" },
     ],
     purple: [
       { step: "50", hex: "#F5F3FF", role: "Subtle hero wash & highlight" },

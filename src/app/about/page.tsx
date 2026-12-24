@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ZeroFrameChrome } from "@/components/ZeroFrameChrome";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
-import { TransitionLink } from "@/components/PageTransition";
+import Link from "next/link";
 import { AboutHero } from "@/components/AboutHero";
 import { CtaSection } from "@/components/CtaSection";
 import { Footer } from "@/components/Footer";
@@ -40,18 +40,18 @@ const ABOUT_PILLARS = [
 
 export default function AboutPage() {
   return (
-    <div className="relative min-h-screen w-full bg-white">
+    <div className="relative min-h-screen w-full bg-background">
       <ZeroFrameChrome />
 
       <SmoothScrollProvider>
-        <main className="bg-white">
+        <main className="bg-background">
           {/* Formix-Inspired Cursor-Following Hero Section */}
           <AboutHero />
 
           {/* Who We Are (Left Editorial Copy + Right-Bleed Framed Image) */}
           <section
             id="who-we-are"
-            className="overflow-hidden border-t border-border-subtle bg-white py-20 sm:py-28"
+            className="overflow-hidden border-t border-border-subtle bg-background py-20 sm:py-28"
           >
             <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
               {/* Left Column: Standalone Heading, Headline, Copy */}
@@ -102,7 +102,7 @@ export default function AboutPage() {
           </section>
 
           {/* Mission, Vision & What Makes Us Different */}
-          <section className="border-t border-border-subtle bg-white py-20 sm:py-28">
+          <section className="border-t border-border-subtle bg-background py-20 sm:py-28">
             <div className="mx-auto max-w-[1180px] px-6 sm:px-10">
               {/* Header Split Row */}
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -110,12 +110,12 @@ export default function AboutPage() {
                   Purpose, direction, and how we build.
                 </h2>
 
-                <TransitionLink
+                <Link
                   href="/contact"
-                  className="inline-flex w-fit font-sans text-sm font-semibold text-foreground underline decoration-border-subtle underline-offset-4 transition-colors hover:text-purple-600 hover:decoration-purple-600"
+                  className="inline-flex w-fit font-sans text-sm font-semibold text-foreground underline decoration-border-subtle underline-offset-4 transition-colors hover:text-purple-400 hover:decoration-purple-400"
                 >
                   Ready to get started? Contact us
-                </TransitionLink>
+                </Link>
               </div>
 
               {/* 3 Hairline-Divided Rows */}

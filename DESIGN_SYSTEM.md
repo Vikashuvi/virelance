@@ -7,24 +7,23 @@ Live interactive reference: `/design-system` (`src/app/design-system/page.tsx`).
 
 ## 1. Strict Color Rules
 
-Virelance uses a **White-first, Purple-led** palette with **Black used sparingly**.
+Virelance uses a **Black-first, Purple-led** palette with **White used for primary ink and crisp contrast**.
 
 ### Approved Colors
 | Role | Token | Hex | Usage |
 | :--- | :--- | :--- | :--- |
 | **Primary Brand** | `--vl-purple-600` | `#7C3AED` | Primary CTAs, active indicators, brand highlights |
-| **Primary Hover / Link** | `--vl-purple-700` | `#6D28D9` | Hover state for `#7C3AED` & accessible purple text on white |
-| **Purple Tint** | `--vl-purple-50` / `100` | `#F5F3FF` / `#EDE9FE` | Subtle badge fills and soft callout backgrounds |
-| **Primary Canvas** | `--vl-white` | `#FFFFFF` | Main page background and reversed text on purple |
-| **Elevated Surface** | `--vl-alabaster` | `#F7F6FA` | Cards, panels, and subtle section separation |
-| **Primary Ink** | `--vl-ink` | `#14121D` | Headings and primary body copy |
-| **Muted Ink** | `--muted-foreground` | `#524E63` | Secondary paratext (WCAG AA ≥ 4.5:1 on white) |
-| **Black (Sparing)** | `--vl-black` | `#07070A` | Used sparingly for bold contrast moments (e.g. initial preloader `#121212`/`#f2f2ef`) |
+| **Primary Hover** | `--vl-purple-700` | `#6D28D9` | Hover state for `#7C3AED` |
+| **Purple Text (Dark)** | `--vl-purple-300` | `#C4B5FD` | Accessible purple text on black/dark surfaces |
+| **Primary Canvas** | `--vl-black` | `#07070A` | Main page background |
+| **Elevated Surface** | `--vl-surface-dark` / `elevated` | `#111116` / `#1A1A23` | Cards, panels, and subtle section separation |
+| **Primary Ink** | `--vl-white` | `#FFFFFF` | Headings, primary body copy, and reversed text on purple |
+| **Muted Ink** | `--muted-foreground` | `#B2AEC4` | Secondary paratext (WCAG AA ≥ 4.5:1 on black) |
 
 ### Forbidden
 - **NO GRADIENTS**: Do not use `linear-gradient`, `radial-gradient`, `conic-gradient`, Tailwind `bg-gradient-*` / `bg-linear-*`, or ambient blurred glow orbs (`blur-3xl` decorative blobs).
-- **NO DARK-FIRST PAGES**: Do not use black/dark backgrounds as the default page canvas.
-- **NO UNAPPROVED ACCENTS**: Stick strictly to `#7C3AED` Purple, `#FFFFFF` White, and sparing Black/Ink.
+- **NO LIGHT-FIRST PAGES**: Do not use white/light backgrounds as the default page canvas.
+- **NO UNAPPROVED ACCENTS**: Stick strictly to `#7C3AED` Purple, `#07070A` Black, and `#FFFFFF` White.
 
 ---
 

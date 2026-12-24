@@ -106,11 +106,11 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="relative min-h-screen w-full bg-white">
+    <div className="relative min-h-screen w-full bg-background">
       <ZeroFrameChrome />
 
       <SmoothScrollProvider>
-        <main className="bg-white pt-28 pb-24 sm:pt-36 sm:pb-32">
+        <main className="bg-background pt-28 pb-24 sm:pt-36 sm:pb-32">
           <div className="mx-auto max-w-6xl px-6 sm:px-10">
             {/* Centered Header */}
             <header className="mx-auto max-w-xl text-center">
@@ -227,7 +227,7 @@ export default function ContactPage() {
                           setName(e.target.value);
                           if (errorMsg) setErrorMsg("");
                         }}
-                        className="mt-2 h-12 w-full rounded-full border border-border-subtle bg-surface-elevated px-5 font-sans text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-purple-600 focus:bg-white focus:outline-none"
+                        className="mt-2 h-12 w-full rounded-full border border-border-subtle bg-surface-elevated px-5 font-sans text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-purple-600 focus:bg-surface focus:outline-none"
                       />
                     </div>
 
@@ -249,7 +249,7 @@ export default function ContactPage() {
                           setEmail(e.target.value);
                           if (errorMsg) setErrorMsg("");
                         }}
-                        className="mt-2 h-12 w-full rounded-full border border-border-subtle bg-surface-elevated px-5 font-sans text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-purple-600 focus:bg-white focus:outline-none"
+                        className="mt-2 h-12 w-full rounded-full border border-border-subtle bg-surface-elevated px-5 font-sans text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-purple-600 focus:bg-surface focus:outline-none"
                       />
                     </div>
                   </div>
@@ -271,7 +271,7 @@ export default function ContactPage() {
                         setMessage(e.target.value);
                         if (errorMsg) setErrorMsg("");
                       }}
-                      className="mt-2 min-h-[190px] w-full resize-y rounded-2xl border border-border-subtle bg-surface-elevated p-5 font-sans text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-purple-600 focus:bg-white focus:outline-none"
+                      className="mt-2 min-h-[190px] w-full resize-y rounded-2xl border border-border-subtle bg-surface-elevated p-5 font-sans text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-purple-600 focus:bg-surface focus:outline-none"
                     />
                   </div>
 

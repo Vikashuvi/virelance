@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { AsciiLogoMark } from "@/components/AsciiLogoMark";
 
 const CAPABILITY_BADGES = [
   "Custom Software",
@@ -15,7 +16,7 @@ export function Footer() {
       className="w-full text-white"
       style={{
         background:
-          "linear-gradient(180deg, #ffffff 0%, #ede9fe 14%, #7c3aed 40%, #5b21b6 64%, #1e0b4b 82%, #090518 100%)",
+          "linear-gradient(180deg, #07070a 0%, #1e0b4b 24%, #5b21b6 52%, #7c3aed 72%, #1e0b4b 88%, #07070a 100%)",
       }}
     >
       {/* Upper CTA Band */}
@@ -44,6 +45,11 @@ export function Footer() {
                 Response in 30 min
               </span>
             </div>
+          </div>
+
+          {/* Right: Interactive ASCII / Particle Virelance Monogram */}
+          <div className="flex shrink-0 items-center justify-start lg:justify-end">
+            <AsciiLogoMark />
           </div>
         </div>
       </div>

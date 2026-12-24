@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark light;
 
-  /* Core Brand Palette — White-first, Purple-led, Black used sparingly */
+  /* Core Brand Palette — Black-first, Purple-led, White for primary ink */
   --vl-white: #ffffff;
   --vl-alabaster: #f7f6fa;
   --vl-surface-light-elevated: #eeecf6;
@@ -24,7 +24,22 @@
   --vl-purple-800: #5b21b6;
   --vl-purple-900: #3b0764;
 
-  /* Semantic Defaults (White-First Agency Theme) */
+  /* Semantic Defaults (Black-First Agency Theme) */
+  --background: var(--vl-black);
+  --foreground: var(--vl-white);
+  --surface: var(--vl-surface-dark);
+  --surface-elevated: var(--vl-surface-dark-elevated);
+  --muted-foreground: #ffffff;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --accent: var(--vl-purple-600);
+  --accent-hover: var(--vl-purple-700);
+  --accent-text: var(--vl-purple-300);
+  --focus-ring: var(--vl-purple-400);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
   --background: var(--vl-white);
   --foreground: var(--vl-ink);
   --surface: var(--vl-alabaster);
@@ -44,7 +59,7 @@
   --foreground: var(--vl-white);
   --surface: var(--vl-surface-dark);
   --surface-elevated: var(--vl-surface-dark-elevated);
-  --muted-foreground: #b2aec4;
+  --muted-foreground: #ffffff;
   --border-subtle: rgba(255, 255, 255, 0.12);
   --border-strong: rgba(255, 255, 255, 0.24);
   --accent: var(--vl-purple-600);
