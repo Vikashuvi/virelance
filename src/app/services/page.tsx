@@ -118,8 +118,8 @@ export default function ServicesPage() {
 
                 {/* Right: Email Pill + Primary Button */}
                 <form
-                  action="#contact"
-                  className="flex w-full max-w-md items-center rounded-full bg-white p-1.5"
+                  action="/contact"
+                  className="flex w-full max-w-md flex-col gap-2 rounded-2xl bg-white p-2 sm:flex-row sm:items-center sm:gap-0 sm:rounded-full sm:p-1.5"
                 >
                   <label htmlFor="services-hero-email" className="sr-only">
                     Work email address
@@ -128,9 +128,9 @@ export default function ServicesPage() {
                     id="services-hero-email"
                     type="email"
                     placeholder="Type your email address"
-                    className="min-w-0 flex-1 bg-transparent px-4 font-sans text-sm text-[#14121D] placeholder:text-muted-foreground focus:outline-none"
+                    className="h-10 min-w-0 flex-1 bg-transparent px-4 font-sans text-sm text-[#14121D] placeholder:text-muted-foreground focus:outline-none sm:h-auto"
                   />
-                  <Button type="submit" variant="primary" size="md">
+                  <Button type="submit" variant="primary" size="md" className="w-full sm:w-auto">
                     Get Started
                   </Button>
                 </form>
@@ -152,7 +152,7 @@ export default function ServicesPage() {
                   </h2>
                 </div>
 
-                <Button href="#contact" variant="secondary" size="md">
+                <Button href="/contact" variant="secondary" size="md">
                   Discuss Your Software Requirements
                 </Button>
               </div>

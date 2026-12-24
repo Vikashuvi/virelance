@@ -22,7 +22,7 @@ const SERVICES: ServiceItem[] = [
     description:
       "We design and develop software tailored to your business processes, operational challenges and industry requirements. Every solution is planned around your specific needs.",
     image: "/images/hero/campaign-1.jpg",
-    href: "#contact",
+    href: "/contact",
   },
   {
     num: "02",
@@ -33,7 +33,7 @@ const SERVICES: ServiceItem[] = [
     description:
       "We build responsive, scalable and user-friendly web applications that help businesses manage information, automate workflows and deliver better digital experiences.",
     image: "/images/hero/campaign-2.jpg",
-    href: "#contact",
+    href: "/contact",
   },
   {
     num: "03",
@@ -44,7 +44,7 @@ const SERVICES: ServiceItem[] = [
     description:
       "We develop mobile applications that connect your business with customers, employees and users through convenient digital experiences.",
     image: "/images/hero/campaign-4.jpg",
-    href: "#contact",
+    href: "/contact",
   },
   {
     num: "04",
@@ -55,7 +55,7 @@ const SERVICES: ServiceItem[] = [
     description:
       "We create integrated management systems that help organisations manage daily operations, improve coordination and access important business information.",
     image: "/images/hero/campaign-5.jpg",
-    href: "#contact",
+    href: "/contact",
   },
   {
     num: "05",
@@ -66,7 +66,7 @@ const SERVICES: ServiceItem[] = [
     description:
       "From product planning to development, we help transform ideas into functional software products designed for long-term use and scalability.",
     image: "/images/hero/campaign-3.jpg",
-    href: "#contact",
+    href: "/contact",
   },
   {
     num: "06",
@@ -77,7 +77,7 @@ const SERVICES: ServiceItem[] = [
     description:
       "We provide ongoing technical support, improvements and software updates to help your digital systems remain useful as your requirements evolve.",
     image: "/images/hero/campaign-6.jpg",
-    href: "#contact",
+    href: "/contact",
   },
 ];
 

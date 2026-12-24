@@ -43,7 +43,7 @@ export function IntroductionSection() {
               to={{ opacity: 1, y: 0 }}
               threshold={0.15}
               rootMargin="-30px"
-              className="w-full font-sans text-2xl font-semibold leading-[1.38] tracking-[-0.02em] text-[#14121D] sm:text-3xl lg:text-[2rem]"
+              className="w-full font-sans text-xl font-semibold leading-[1.4] tracking-[-0.02em] text-[#14121D] sm:text-3xl lg:text-[2rem]"
             />
           ))}
         </div>

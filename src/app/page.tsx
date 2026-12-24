@@ -1,22 +1,12 @@
 import { Button } from "@/components/ui/Button";
 import { ZeroFrameChrome } from "@/components/ZeroFrameChrome";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
-import { CircularGallery } from "@/components/CircularGallery";
+import GradientASCII from "@/components/GradientASCII";
 import { IntroductionSection } from "@/components/IntroductionSection";
 import { WhatWeDoSection } from "@/components/WhatWeDoSection";
 import { OurProductsSection } from "@/components/OurProductsSection";
 import { CtaSection } from "@/components/CtaSection";
 import { Footer } from "@/components/Footer";
-import { LoopArrowScribble } from "@/components/HeroScribbles";
-
-const CAMPAIGN_ITEMS = [
-  { image: "/images/hero/campaign-1.jpg", text: "Custom Software" },
-  { image: "/images/hero/campaign-2.jpg", text: "Web Apps" },
-  { image: "/images/hero/campaign-3.jpg", text: "Mobile Apps" },
-  { image: "/images/hero/campaign-4.jpg", text: "School ERP" },
-  { image: "/images/hero/campaign-5.jpg", text: "SaaS Products" },
-  { image: "/images/hero/campaign-6.jpg", text: "Support" },
-];
 
 export default function Home() {
   return (
@@ -25,63 +15,103 @@ export default function Home() {
 
       <SmoothScrollProvider>
         <main>
-        {/* Hero Section */}
-        <div className="flex min-h-screen flex-col justify-between bg-[#EAE7F3] pt-[72px] pb-10 sm:pt-[84px] sm:pb-12">
-          {/* Top Hero Copy + Refined Scribbles */}
-          <section className="mx-auto flex w-full max-w-5xl flex-col items-center px-6 pt-6 text-center sm:pt-8">
-            <div className="relative mx-auto flex w-full max-w-3xl items-center justify-center">
-              <h1 className="font-sans text-4xl font-extrabold leading-[1.06] tracking-[-0.035em] text-foreground sm:text-6xl lg:text-[4rem]">
-                Turning Vision
-                <br />
-                Into <span className="text-purple-600">Technology.</span>
-              </h1>
-
-              <LoopArrowScribble className="absolute -bottom-14 -right-6 hidden md:flex lg:-right-20" />
+          {/* Standard SaaS Hero Section on White with GradientASCII Top Backdrop */}
+          <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-white px-6 pt-[96px] pb-16 sm:px-10 sm:pt-[112px] sm:pb-20">
+            {/* Interactive Purple & White GradientASCII at top behind hero */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[540px] sm:h-[640px]"
+            >
+              <GradientASCII
+                lightMode={true}
+                colors={["#c4b5fd", "#ede9fe", "#ddd6fe", "#a78bfa"]}
+                shape="horizon"
+                characters=" =+xX0S8#@"
+                cellSize={11}
+                density={0.75}
+                glyphOpacity={0.42}
+                gradientOpacity={0.55}
+                glow={0.12}
+                depthOfField={0}
+                flicker={0.2}
+                softness={0.5}
+                scale={1}
+                flow={0.5}
+                speed={1}
+                grain={0.08}
+                scrambleRadius={0.1}
+                mouseInteraction={true}
+                clickEffect="wave"
+              />
             </div>
 
-            {/* IM Fell DW Pica Paratext */}
-            <p className="mt-5 max-w-2xl font-serif text-lg leading-relaxed text-muted-foreground sm:text-[1.15rem]">
-              We build custom software solutions and ready-to-use digital
-              products that help businesses solve problems, simplify operations
-              and grow with confidence. From industry-specific software and web
-              applications to School ERP systems, we turn your requirements into
-              practical technology solutions.
-            </p>
+            <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center text-center">
+              {/* Top Announcement Pill */}
+              <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-border-subtle bg-white px-2.5 py-1">
+                <span className="rounded-full bg-purple-600 px-2.5 py-0.5 font-sans text-[11px] font-bold text-white">
+                  Virelance
+                </span>
+                <span className="pr-1.5 font-sans text-xs font-medium text-foreground">
+                  Custom Software &amp; Digital Products
+                </span>
+              </div>
+
+              {/* Bold Manrope Display Headline */}
+              <h1 className="font-sans text-4xl font-extrabold leading-[1.06] tracking-[-0.035em] text-[#14121D] sm:text-6xl lg:text-[4.25rem]">
+                Turning Vision
+                <br />
+                Into <span className="text-purple-700">Technology.</span>
+              </h1>
+
+              {/* IM Fell DW Pica Paratext */}
+              <p className="mt-6 max-w-2xl font-serif text-lg leading-relaxed text-[#14121D] sm:text-xl">
+                We build custom software solutions and ready-to-use digital
+                products that help businesses solve problems, simplify
+                operations and grow with confidence.
+              </p>
+
+              {/* Dual Unified Pill CTAs */}
+              <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
+                <Button href="/contact" variant="primary" size="md" className="w-full px-7 sm:w-auto">
+                  <span>Discuss Your Project</span>
+                  <span aria-hidden="true">→</span>
+                </Button>
+                <Button href="/products" variant="secondary" size="md" className="w-full px-7 sm:w-auto">
+                  Explore Our Products
+                </Button>
+              </div>
+            </div>
+
+            {/* Framed SaaS Product Video Showcase */}
+            <div className="relative z-10 mx-auto mt-14 w-full max-w-5xl rounded-2xl border border-border-subtle bg-white p-2.5 sm:mt-16 sm:p-3.5">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-[#14121D]">
+                <video
+                  src="/videos/hero-showcase.mp4"
+                  poster="/images/hero/saas-showcase.jpg"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label="Virelance software product showcase"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
           </section>
 
-          {/* Concave Cylindrical Media Strip */}
-          <section className="my-1 w-full sm:my-2">
-            <CircularGallery
-              items={CAMPAIGN_ITEMS}
-              bend={-3.4}
-              borderRadius={0.07}
-              scrollSpeed={2}
-              scrollEase={0.06}
-              autoScrollSpeed={0.018}
-              className="h-[270px] sm:h-[320px] lg:h-[350px]"
-            />
-          </section>
+          {/* Scroll-Reveal Introduction Section */}
+          <IntroductionSection />
 
-          {/* Bottom Single CTA */}
-          <section className="mx-auto flex w-full max-w-4xl items-center justify-center px-6 pt-1">
-            <Button href="#contact" variant="primary" size="md" className="px-8">
-              Discuss Your Project
-            </Button>
-          </section>
-        </div>
+          {/* Formix-Inspired Interactive What We Do Section (6 Rows) */}
+          <WhatWeDoSection />
 
-        {/* Scroll-Reveal Introduction Section */}
-        <IntroductionSection />
+          {/* Relab-Inspired Our Products Carousel */}
+          <OurProductsSection />
 
-        {/* Formix-Inspired Interactive What We Do Section (6 Rows) */}
-        <WhatWeDoSection />
-
-        {/* Relab-Inspired Our Products Carousel */}
-        <OurProductsSection />
-
-        {/* Relab-Style Purple Gradient CTA Banner */}
-        <CtaSection />
-      </main>
+          {/* Relab-Style Purple CTA Banner */}
+          <CtaSection />
+        </main>
 
         {/* AWSMD-Style Atmospheric Gradient Footer */}
         <Footer />

@@ -75,7 +75,7 @@ export function Navbar() {
             Book a call
           </Link>
           <Link
-            href="#contact"
+            href="/contact"
             className="inline-flex h-9 items-center justify-center rounded-full bg-purple-600 px-4 font-sans text-xs font-semibold text-white transition-colors hover:bg-purple-700"
           >
             Start a project
@@ -125,7 +125,7 @@ export function Navbar() {
               Book a call
             </Link>
             <Link
-              href="#contact"
+              href="/contact"
               onClick={() => setMobileOpen(false)}
               className="inline-flex h-10 items-center justify-center rounded-full bg-purple-600 px-4 font-sans text-sm font-semibold text-white"
             >

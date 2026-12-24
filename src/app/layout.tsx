@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Caveat, IM_Fell_DW_Pica, Manrope } from "next/font/google";
 import { VirelancePreloader } from "@/components/VirelancePreloader";
+import { TransitionProvider } from "@/components/PageTransition";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -42,7 +43,9 @@ export default function RootLayout({
       className={`${manrope.variable} ${imFellDwPica.variable} ${caveat.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans selection:bg-purple-600 selection:text-white">
-        <VirelancePreloader>{children}</VirelancePreloader>
+        <TransitionProvider>
+          <VirelancePreloader>{children}</VirelancePreloader>
+        </TransitionProvider>
       </body>
     </html>
   );

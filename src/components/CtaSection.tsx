@@ -2,8 +2,8 @@ import { Button } from "@/components/ui/Button";
 
 export function CtaSection() {
   return (
-    <section id="contact" className="w-full bg-white px-6 py-16 sm:px-10 sm:py-24">
-      <div className="relative mx-auto max-w-[1180px] overflow-hidden rounded-[32px] bg-linear-to-br from-[#8B5CF6] via-[#7C3AED] to-[#5B21B6] px-6 py-16 text-center text-white sm:px-12 sm:py-24">
+    <section id="contact" className="w-full bg-white px-4 py-14 sm:px-10 sm:py-24">
+      <div className="relative mx-auto max-w-[1180px] overflow-hidden rounded-[32px] bg-linear-to-br from-[#8B5CF6] via-[#7C3AED] to-[#5B21B6] px-6 py-14 text-center text-white sm:px-12 sm:py-24">
         {/* Left Geometric Shapes (Relab-style) */}
         <div
           aria-hidden="true"
@@ -49,7 +49,7 @@ export function CtaSection() {
           </p>
 
           <div className="mt-9">
-            <Button href="#contact" variant="inverted" size="md" className="px-8">
+            <Button href="/contact" variant="inverted" size="md" className="px-8">
               Let&apos;s Discuss Your Project
             </Button>
           </div>

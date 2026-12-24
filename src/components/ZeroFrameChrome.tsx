@@ -1,14 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { TransitionLink } from "@/components/PageTransition";
 
 const NAV_LINKS = [
-  { label: "Introduction", href: "/#introduction" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Products", href: "/#products" },
-  { label: "Design System", href: "/design-system" },
+  { label: "Products", href: "/products" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const FRAME = 8; // 8px white frame around all 4 viewport edges
@@ -24,16 +25,24 @@ interface Geometry {
   bottom: number;
 }
 
+function getRadii(w: number, h: number) {
+  const isMobile = w < 640;
+  const f = isMobile ? 4 : FRAME;
+  const r = Math.min(isMobile ? 14 : CORNER_R, Math.floor(Math.min(w, h) / 4));
+  const concaveR = isMobile ? 12 : CONCAVE_R;
+  const convexR = isMobile ? 14 : CONVEX_R;
+  return { f, r, concaveR, convexR };
+}
+
 function buildFramePath(g: Geometry): string {
   const { w, h, left, right, bottom } = g;
-  const f = FRAME;
-  const r = Math.min(CORNER_R, Math.floor(Math.min(w, h) / 4));
-  const cTop = f + r; // 42
+  const { f, r, concaveR, convexR } = getRadii(w, h);
+  const cTop = f + r;
   const cRight = w - f - r;
   const cBottom = h - f - r;
-  const k = 0.32; // smooth cubic fillet factor matching zero.inc (13.6 / 20 = 0.68 -> 1 - 0.68 = 0.32)
-  const cOff = CONCAVE_R * k;
-  const bOff = CONVEX_R * (1 - 0.55228);
+  const k = 0.32;
+  const cOff = concaveR * k;
+  const bOff = convexR * (1 - 0.55228);
 
   // 1. Outer viewport rectangle (clockwise)
   const outer = `M0 0 H${w} V${h} H0 Z`;
@@ -53,10 +62,10 @@ function buildFramePath(g: Geometry): string {
   ].join(" ");
 
   // 3. Top notched navbar cutout (clockwise)
-  const flareL = left - CONCAVE_R;
-  const flareR = right + CONCAVE_R;
-  const topJoinY = f + CONCAVE_R; // 28
-  const botJoinY = bottom - CONVEX_R; // 33 when bottom=58
+  const flareL = left - concaveR;
+  const flareR = right + concaveR;
+  const topJoinY = f + concaveR;
+  const botJoinY = bottom - convexR;
 
   const notch = [
     `M${flareL} -64`,
@@ -64,8 +73,8 @@ function buildFramePath(g: Geometry): string {
     `L${flareR} ${f}`,
     `C${right + cOff} ${f} ${right} ${f + cOff} ${right} ${topJoinY}`,
     `L${right} ${botJoinY}`,
-    `C${right} ${bottom - bOff} ${right - bOff} ${bottom} ${right - CONVEX_R} ${bottom}`,
-    `L${left + CONVEX_R} ${bottom}`,
+    `C${right} ${bottom - bOff} ${right - bOff} ${bottom} ${right - convexR} ${bottom}`,
+    `L${left + convexR} ${bottom}`,
     `C${left + bOff} ${bottom} ${left} ${bottom - bOff} ${left} ${botJoinY}`,
     `L${left} ${topJoinY}`,
     `C${left} ${f + cOff} ${left - cOff} ${f} ${flareL} ${f}`,
@@ -77,26 +86,25 @@ function buildFramePath(g: Geometry): string {
 
 function buildInnerBorderPath(g: Geometry): string {
   const { w, h, left, right, bottom } = g;
-  const f = FRAME;
-  const r = Math.min(CORNER_R, Math.floor(Math.min(w, h) / 4));
+  const { f, r, concaveR, convexR } = getRadii(w, h);
   const cTop = f + r;
   const cRight = w - f - r;
   const cBottom = h - f - r;
   const k = 0.32;
-  const cOff = CONCAVE_R * k;
-  const bOff = CONVEX_R * (1 - 0.55228);
-  const flareL = left - CONCAVE_R;
-  const flareR = right + CONCAVE_R;
-  const topJoinY = f + CONCAVE_R;
-  const botJoinY = bottom - CONVEX_R;
+  const cOff = concaveR * k;
+  const bOff = convexR * (1 - 0.55228);
+  const flareL = left - concaveR;
+  const flareR = right + concaveR;
+  const topJoinY = f + concaveR;
+  const botJoinY = bottom - convexR;
 
   // Single continuous perimeter tracing the inner rounded frame + notched navbar edge
   return [
     `M${flareL} ${f}`,
     `C${left - cOff} ${f} ${left} ${f + cOff} ${left} ${topJoinY}`,
     `L${left} ${botJoinY}`,
-    `C${left} ${bottom - bOff} ${left + bOff} ${bottom} ${left + CONVEX_R} ${bottom}`,
-    `L${right - CONVEX_R} ${bottom}`,
+    `C${left} ${bottom - bOff} ${left + bOff} ${bottom} ${left + convexR} ${bottom}`,
+    `L${right - convexR} ${bottom}`,
     `C${right - bOff} ${bottom} ${right} ${bottom - bOff} ${right} ${botJoinY}`,
     `L${right} ${topJoinY}`,
     `C${right} ${f + cOff} ${right + cOff} ${f} ${flareR} ${f}`,
@@ -173,7 +181,7 @@ export function ZeroFrameChrome() {
         >
           {/* Left: Logo + Inline Navigation */}
           <div className="flex items-center gap-7">
-            <Link
+            <TransitionLink
               href="/"
               className="inline-flex shrink-0 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-600"
               aria-label="Virelance Home"
@@ -184,35 +192,35 @@ export function ZeroFrameChrome() {
                 alt="Virelance"
                 className="h-[22px] w-auto"
               />
-            </Link>
+            </TransitionLink>
 
             <nav
               aria-label="Primary navigation"
               className="hidden items-center gap-6 md:flex"
             >
               {NAV_LINKS.map((item) => (
-                <Link
+                <TransitionLink
                   key={item.label}
                   href={item.href}
                   className="font-sans text-[13px] font-medium text-foreground/80 transition-colors hover:text-purple-600"
                 >
                   {item.label}
-                </Link>
+                </TransitionLink>
               ))}
             </nav>
           </div>
 
           {/* Right: Unified Pill Actions */}
           <div className="hidden items-center gap-2 md:flex">
-            <Button href="#audit" variant="secondary" size="sm">
+            <Button href="/contact" variant="secondary" size="sm">
               Book a call
             </Button>
-            <Button href="#contact" variant="primary" size="sm">
+            <Button href="/contact" variant="primary" size="sm">
               Start a project
             </Button>
           </div>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile Menu Toggle (Animated Burger <-> Close SVG) */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -221,53 +229,89 @@ export function ZeroFrameChrome() {
             aria-label={
               mobileOpen ? "Close navigation menu" : "Open navigation menu"
             }
-            className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border border-border-subtle bg-white font-sans text-sm font-semibold text-foreground md:hidden"
+            className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border border-border-subtle bg-white text-foreground transition-colors hover:bg-surface md:hidden"
           >
-            {mobileOpen ? "✕" : "☰"}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              fill="none"
+              className="h-4 w-4"
+            >
+              <line
+                x1="3.5"
+                y1="6.5"
+                x2="16.5"
+                y2="6.5"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                className={`origin-center transition-transform duration-200 ease-out motion-reduce:transition-none ${
+                  mobileOpen ? "translate-y-[3.5px] rotate-45" : ""
+                }`}
+              />
+              <line
+                x1="3.5"
+                y1="13.5"
+                x2="16.5"
+                y2="13.5"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                className={`origin-center transition-transform duration-200 ease-out motion-reduce:transition-none ${
+                  mobileOpen ? "-translate-y-[3.5px] -rotate-45" : ""
+                }`}
+              />
+            </svg>
           </button>
         </div>
 
-        {/* Mobile Drawer */}
-        {mobileOpen && (
-          <div
-            id="mobile-nav-menu"
-            className="pointer-events-auto absolute left-6 right-6 top-[64px] z-50 rounded-2xl border border-border-subtle bg-white p-4 shadow-sm md:hidden"
+        {/* Animated Mobile Dropdown */}
+        <div
+          id="mobile-nav-menu"
+          aria-hidden={!mobileOpen}
+          className={`absolute left-4 right-4 top-[62px] z-50 origin-top rounded-2xl border border-border-subtle bg-white p-4 shadow-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:hidden ${
+            mobileOpen
+              ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
+              : "pointer-events-none -translate-y-2 scale-[0.98] opacity-0"
+          }`}
+        >
+          <nav
+            aria-label="Mobile navigation"
+            className="flex flex-col gap-1.5"
           >
-            <nav
-              aria-label="Mobile navigation"
-              className="flex flex-col gap-1.5"
+            {NAV_LINKS.map((item) => (
+              <TransitionLink
+                key={item.label}
+                href={item.href}
+                tabIndex={mobileOpen ? 0 : -1}
+                onClick={() => setMobileOpen(false)}
+                className="rounded-lg px-3 py-2 font-sans text-sm font-medium text-foreground transition-colors hover:bg-surface"
+              >
+                {item.label}
+              </TransitionLink>
+            ))}
+          </nav>
+          <div className="mt-3 flex flex-col gap-2 border-t border-border-subtle pt-3">
+            <Button
+              href="/contact"
+              variant="secondary"
+              size="md"
+              tabIndex={mobileOpen ? 0 : -1}
+              onClick={() => setMobileOpen(false)}
             >
-              {NAV_LINKS.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-lg px-3 py-2 font-sans text-sm font-medium text-foreground transition-colors hover:bg-surface"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-            <div className="mt-3 flex flex-col gap-2 border-t border-border-subtle pt-3">
-              <Button
-                href="#audit"
-                variant="secondary"
-                size="md"
-                onClick={() => setMobileOpen(false)}
-              >
-                Book a call
-              </Button>
-              <Button
-                href="#contact"
-                variant="primary"
-                size="md"
-                onClick={() => setMobileOpen(false)}
-              >
-                Start a project
-              </Button>
-            </div>
+              Book a call
+            </Button>
+            <Button
+              href="/contact"
+              variant="primary"
+              size="md"
+              tabIndex={mobileOpen ? 0 : -1}
+              onClick={() => setMobileOpen(false)}
+            >
+              Start a project
+            </Button>
           </div>
-        )}
+        </div>
       </header>
     </>
   );

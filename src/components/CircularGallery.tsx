@@ -196,11 +196,13 @@ class MediaCard {
     if (opts?.viewport) this.viewport = opts.viewport;
 
     this.scale = this.screen.height / 1000;
-    // Tall portrait cards (~3:4) with tight spacing so 6-7 cards fill the concave strip
+    const isMobile = this.screen.width < 640;
+    const cardW = isMobile ? 520 : 410;
+    const cardH = isMobile ? 640 : 560;
     this.plane.scale.y =
-      (this.viewport.height * (560 * this.scale)) / this.screen.height;
+      (this.viewport.height * (cardH * this.scale)) / this.screen.height;
     this.plane.scale.x =
-      (this.viewport.width * (410 * this.scale)) / this.screen.width;
+      (this.viewport.width * (cardW * this.scale)) / this.screen.width;
     this.program.uniforms.uPlaneSizes.value = [
       this.plane.scale.x,
       this.plane.scale.y,

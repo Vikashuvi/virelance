@@ -137,7 +137,7 @@ export function OurProductsSection() {
               <article
                 key={product.id}
                 aria-hidden={!isActive}
-                className={`w-full shrink-0 rounded-[32px] border border-border-subtle bg-white p-6 transition-opacity duration-500 sm:p-8 ${
+                className={`w-full shrink-0 rounded-[32px] border border-border-subtle bg-white p-5 transition-opacity duration-500 sm:p-8 ${
                   isActive ? "opacity-100" : "opacity-60"
                 }`}
               >
@@ -166,7 +166,7 @@ export function OurProductsSection() {
                       </p>
 
                       <Button
-                        href="#contact"
+                        href="/contact"
                         variant="primary"
                         size="md"
                         tabIndex={isActive ? 0 : -1}
@@ -178,7 +178,7 @@ export function OurProductsSection() {
 
                   {/* Right Column: Framed Media Card */}
                   <div
-                    className={`relative flex h-[300px] w-full shrink-0 items-center justify-center overflow-hidden rounded-[24px] p-5 md:h-[410px] md:w-[320px] md:p-7 ${product.frameBg}`}
+                    className={`relative flex h-[280px] w-full shrink-0 items-center justify-center overflow-hidden rounded-[24px] p-4 md:h-[410px] md:w-[320px] md:p-7 ${product.frameBg}`}
                   >
                     <div className="relative h-full w-full overflow-hidden rounded-2xl border border-white/25 bg-white">
                       {/* eslint-disable-next-line @next/next/no-img-element */}

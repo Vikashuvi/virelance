@@ -19,7 +19,7 @@ export function Footer() {
       }}
     >
       {/* Upper CTA Band */}
-      <div className="mx-auto max-w-[1180px] px-6 pt-44 pb-16 sm:px-10 sm:pt-56 sm:pb-20">
+      <div className="mx-auto max-w-[1180px] px-6 pt-32 pb-14 sm:px-10 sm:pt-56 sm:pb-20">
         <div className="flex flex-col justify-between gap-12 lg:flex-row lg:items-end">
           {/* Left CTA Block */}
           <div className="max-w-md space-y-5">
@@ -36,7 +36,7 @@ export function Footer() {
             </p>
 
             <div className="flex flex-wrap items-center gap-5 pt-2">
-              <Button href="#contact" variant="inverted" size="md">
+              <Button href="/contact" variant="inverted" size="md">
                 Book a call
               </Button>
 
@@ -73,28 +73,28 @@ export function Footer() {
             </p>
             <div className="flex items-center gap-4 sm:justify-end">
               <Link
-                href="#contact"
+                href="/contact"
                 aria-label="Virelance on X"
                 className="font-sans text-xs font-semibold text-white/85 transition-colors hover:text-white"
               >
                 X
               </Link>
               <Link
-                href="#contact"
+                href="/contact"
                 aria-label="Virelance on LinkedIn"
                 className="font-sans text-xs font-semibold text-white/85 transition-colors hover:text-white"
               >
                 LinkedIn
               </Link>
               <Link
-                href="#contact"
+                href="/contact"
                 aria-label="Virelance on Instagram"
                 className="font-sans text-xs font-semibold text-white/85 transition-colors hover:text-white"
               >
                 Instagram
               </Link>
               <Link
-                href="#contact"
+                href="/contact"
                 aria-label="Virelance on GitHub"
                 className="font-sans text-xs font-semibold text-white/85 transition-colors hover:text-white"
               >
@@ -119,7 +119,7 @@ export function Footer() {
               Design System
             </Link>
             <Link
-              href="#contact"
+              href="/contact"
               className="font-sans text-xs font-medium text-white/85 underline underline-offset-4 transition-colors hover:text-white"
             >
               Privacy Policy
