@@ -210,11 +210,8 @@ export function ZeroFrameChrome() {
             </nav>
           </div>
 
-          {/* Right: Unified Pill Actions */}
-          <div className="hidden items-center gap-2 md:flex">
-            <Button href="/contact" variant="secondary" size="sm">
-              Book a call
-            </Button>
+          {/* Right: Unified Pill Action */}
+          <div className="hidden items-center md:flex">
             <Button href="/contact" variant="primary" size="sm">
               Start a project
             </Button>
@@ -292,15 +289,6 @@ export function ZeroFrameChrome() {
             ))}
           </nav>
           <div className="mt-3 flex flex-col gap-2 border-t border-border-subtle pt-3">
-            <Button
-              href="/contact"
-              variant="secondary"
-              size="md"
-              tabIndex={mobileOpen ? 0 : -1}
-              onClick={() => setMobileOpen(false)}
-            >
-              Book a call
-            </Button>
             <Button
               href="/contact"
               variant="primary"

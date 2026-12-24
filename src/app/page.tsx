@@ -5,6 +5,8 @@ import GradientASCII from "@/components/GradientASCII";
 import { IntroductionSection } from "@/components/IntroductionSection";
 import { WhatWeDoSection } from "@/components/WhatWeDoSection";
 import { OurProductsSection } from "@/components/OurProductsSection";
+import { WhyChooseSection } from "@/components/WhyChooseSection";
+import { DevelopmentProcessSection } from "@/components/DevelopmentProcessSection";
 import { CtaSection } from "@/components/CtaSection";
 import { Footer } from "@/components/Footer";
 
@@ -108,6 +110,12 @@ export default function Home() {
 
           {/* Relab-Inspired Our Products Carousel */}
           <OurProductsSection />
+
+          {/* Why Choose Virelance */}
+          <WhyChooseSection />
+
+          {/* Our Development Process */}
+          <DevelopmentProcessSection />
 
           {/* Relab-Style Purple CTA Banner */}
           <CtaSection />
