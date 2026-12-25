@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ZeroFrameChrome } from "@/components/ZeroFrameChrome";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import Link from "next/link";
@@ -10,8 +9,6 @@ const ABOUT_PILLARS = [
   {
     num: "01",
     title: "Our Mission",
-    image: "/images/hero/campaign-1.jpg",
-    imageAlt: "Software solutions engineered for business operations",
     paragraphs: [
       "To develop accessible, reliable and meaningful software solutions that help businesses and institutions simplify their operations and achieve their goals.",
     ],
@@ -19,8 +16,6 @@ const ABOUT_PILLARS = [
   {
     num: "02",
     title: "Our Vision",
-    image: "/images/hero/campaign-2.jpg",
-    imageAlt: "Digital transformation and long-term technology partnership",
     paragraphs: [
       "To become a trusted technology solutions partner, helping organisations across industries adopt digital technology and build a more efficient future.",
     ],
@@ -28,8 +23,6 @@ const ABOUT_PILLARS = [
   {
     num: "03",
     title: "What Makes Us Different?",
-    image: "/images/hero/campaign-3.jpg",
-    imageAlt: "Tailored custom development and ready-to-use digital products",
     paragraphs: [
       "We do not believe in offering the same software to every business.",
       "We focus on understanding individual requirements, identifying operational challenges and selecting the right development approach.",
@@ -48,14 +41,14 @@ export default function AboutPage() {
           {/* Formix-Inspired Cursor-Following Hero Section */}
           <AboutHero />
 
-          {/* Who We Are (Left Editorial Copy + Right-Bleed Framed Image) */}
+          {/* Who We Are (Text-Only Editorial Layout) */}
           <section
             id="who-we-are"
-            className="overflow-hidden border-t border-border-subtle bg-background py-20 sm:py-28"
+            className="border-t border-border-subtle bg-background py-20 sm:py-28"
           >
-            <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-              {/* Left Column: Standalone Heading, Headline, Copy */}
-              <div className="px-6 sm:px-10 lg:col-span-5 lg:pl-[max(2.5rem,calc((100vw-1180px)/2+2.5rem))] lg:pr-0">
+            <div className="mx-auto grid max-w-[1180px] grid-cols-1 items-start gap-10 px-6 sm:px-10 lg:grid-cols-12 lg:gap-16">
+              {/* Left Column: Label & Headline */}
+              <div className="lg:col-span-5">
                 <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-purple-600">
                   Who We Are
                 </p>
@@ -63,40 +56,26 @@ export default function AboutPage() {
                 <h2 className="mt-4 font-sans text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-foreground sm:text-4xl lg:text-[2.75rem]">
                   Turning Business Challenges into Digital Solutions.
                 </h2>
-
-                <div className="mt-7 space-y-4 font-serif text-base leading-relaxed text-muted-foreground sm:text-[17px]">
-                  <p>
-                    At Virelance, we work towards making technology more
-                    accessible, practical and useful for organisations.
-                  </p>
-                  <p>
-                    We specialise in understanding business requirements and
-                    translating them into functional software solutions. Our
-                    approach combines customised software development with
-                    ready-to-use products that address common operational
-                    challenges.
-                  </p>
-                  <p>
-                    From developing industry-specific applications to providing
-                    management software for educational institutions, our focus
-                    remains on delivering solutions that create practical value.
-                  </p>
-                </div>
               </div>
 
-              {/* Right Column: Full-Bleed Right-Extended Thick Framed Image */}
-              <div className="pl-6 sm:pl-10 lg:col-span-7 lg:pl-0">
-                <div className="rounded-l-3xl border-y border-l border-border-subtle bg-surface-elevated p-3 pr-0 sm:p-4 sm:pr-0">
-                  <div className="relative min-h-[280px] w-full overflow-hidden rounded-l-2xl sm:min-h-[420px] lg:min-h-[540px]">
-                    <Image
-                      src="/images/hero/campaign-4.jpg"
-                      alt="Virelance software engineering and digital product development"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 58vw"
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
+              {/* Right Column: Editorial Copy */}
+              <div className="space-y-5 font-serif text-lg leading-relaxed text-muted-foreground sm:text-xl lg:col-span-7">
+                <p>
+                  At Virelance, we work towards making technology more
+                  accessible, practical and useful for organisations.
+                </p>
+                <p>
+                  We specialise in understanding business requirements and
+                  translating them into functional software solutions. Our
+                  approach combines customised software development with
+                  ready-to-use products that address common operational
+                  challenges.
+                </p>
+                <p>
+                  From developing industry-specific applications to providing
+                  management software for educational institutions, our focus
+                  remains on delivering solutions that create practical value.
+                </p>
               </div>
             </div>
           </section>
@@ -123,38 +102,27 @@ export default function AboutPage() {
                 {ABOUT_PILLARS.map((item) => (
                   <article
                     key={item.num}
-                    className="grid grid-cols-1 items-start gap-6 py-10 md:grid-cols-12 md:gap-8 sm:py-12"
+                    className="grid grid-cols-1 items-start gap-6 py-12 md:grid-cols-12 md:gap-8 sm:py-16"
                   >
-                    {/* Thumbnail Image */}
-                    <div className="md:col-span-4">
-                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border-subtle bg-surface-elevated sm:max-w-[260px]">
-                        <Image
-                          src={item.image}
-                          alt={item.imageAlt}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 260px"
-                          className="object-cover"
-                        />
-                      </div>
-                    </div>
-
                     {/* Index Number */}
                     <div className="md:col-span-2">
-                      <span className="font-sans text-sm font-bold tracking-[0.12em] text-purple-600">
+                      <span className="font-sans text-base font-bold tracking-[0.14em] text-purple-600 sm:text-lg">
                         {item.num}
                       </span>
                     </div>
 
-                    {/* Title & Editorial Copy */}
-                    <div className="md:col-span-6">
-                      <h3 className="font-sans text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+                    {/* Emphasized Title */}
+                    <div className="md:col-span-4">
+                      <h3 className="font-sans text-2xl font-extrabold leading-[1.12] tracking-[-0.02em] text-foreground sm:text-3xl lg:text-[2.125rem]">
                         {item.title}
                       </h3>
-                      <div className="mt-3 space-y-3 font-serif text-base leading-relaxed text-muted-foreground sm:text-[17px]">
-                        {item.paragraphs.map((text, idx) => (
-                          <p key={idx}>{text}</p>
-                        ))}
-                      </div>
+                    </div>
+
+                    {/* Editorial Copy */}
+                    <div className="space-y-4 font-serif text-lg leading-relaxed text-muted-foreground sm:text-xl md:col-span-6">
+                      {item.paragraphs.map((text, idx) => (
+                        <p key={idx}>{text}</p>
+                      ))}
                     </div>
                   </article>
                 ))}

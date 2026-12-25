@@ -3,84 +3,7 @@ import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { CtaSection } from "@/components/CtaSection";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/Button";
-import "./services.css";
-
-interface ServiceCard {
-  num: string;
-  category: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  image: string;
-  bullets?: string[];
-  ctaLabel?: string;
-}
-
-const SERVICE_CARDS: ServiceCard[] = [
-  {
-    num: "01",
-    category: "Custom Software",
-    title: "Custom Software Development",
-    subtitle: "Software Designed Around Your Business.",
-    description:
-      "Every organisation operates differently. We develop customised software that matches your business processes, requirements and objectives.",
-    image: "/images/hero/campaign-1.jpg",
-    bullets: [
-      "Business process automation",
-      "Industry-specific management systems",
-      "Custom ERP development",
-      "CRM and workflow applications",
-      "Database-driven applications",
-      "Third-party API integrations",
-    ],
-    ctaLabel: "Discuss Your Software Requirements",
-  },
-  {
-    num: "02",
-    category: "Web Apps",
-    title: "Web Application Development",
-    subtitle: "Build Powerful Digital Experiences.",
-    description:
-      "We develop modern web applications that make business operations easier, improve accessibility and connect users through a centralised digital platform.",
-    image: "/images/hero/campaign-2.jpg",
-  },
-  {
-    num: "03",
-    category: "Mobile Apps",
-    title: "Mobile Application Development",
-    subtitle: "Your Business, Connected Through Mobile.",
-    description:
-      "We develop mobile applications that help organisations improve communication, accessibility and user engagement.",
-    image: "/images/hero/campaign-4.jpg",
-  },
-  {
-    num: "04",
-    category: "ERP Systems",
-    title: "ERP & Management Software",
-    subtitle: "Bring Your Operations Together.",
-    description:
-      "Our ERP development approach helps businesses and institutions manage multiple activities through integrated software systems.",
-    image: "/images/hero/campaign-5.jpg",
-  },
-  {
-    num: "05",
-    category: "SaaS",
-    title: "SaaS Product Development",
-    subtitle: "From Software Ideas to Scalable Products.",
-    description:
-      "We help transform software concepts into functional SaaS platforms with practical features, structured workflows and scalable architecture.",
-    image: "/images/hero/campaign-3.jpg",
-  },
-  {
-    num: "06",
-    category: "Support",
-    title: "Maintenance & Support",
-    subtitle: "Technology That Continues to Evolve.",
-    description:
-      "We assist with software maintenance, technical improvements, troubleshooting and feature enhancements based on project requirements.",
-    image: "/images/hero/campaign-6.jpg",
-  },
-];
+import { ServicesBentoGrid } from "@/components/ServicesBentoGrid";
 
 export default function ServicesPage() {
   return (
@@ -157,42 +80,8 @@ export default function ServicesPage() {
                 </Button>
               </div>
 
-              {/* 6-Card Grid (Formix Journal-Style Square-to-Circle Hover) */}
-              <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-                {SERVICE_CARDS.map((card) => (
-                  <article
-                    key={card.num}
-                    className="svc_card group flex flex-col gap-3"
-                  >
-                    {/* 1:1 Square Image smoothly morphing into a Circle on hover */}
-                    <div className="svc_img_wrap aspect-square w-full bg-surface">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={card.image}
-                        alt={card.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-
-                    {/* Clean Formix Typography Below Image */}
-                    <h3 className="font-sans text-2xl font-medium leading-[1.3] tracking-[-0.02em] text-foreground">
-                      {card.title}
-                    </h3>
-                    <p className="font-serif text-[15px] leading-relaxed text-muted-foreground">
-                      {card.description}
-                    </p>
-                    <div className="flex items-center gap-3 font-sans text-sm">
-                      <span className="font-medium text-foreground">
-                        {card.subtitle}
-                      </span>
-                      <span className="text-muted-foreground">
-                        {card.category}
-                      </span>
-                    </div>
-                  </article>
-                ))}
-              </div>
+              {/* Bento Grid with React-Based Visual Components */}
+              <ServicesBentoGrid />
             </div>
           </section>
 
