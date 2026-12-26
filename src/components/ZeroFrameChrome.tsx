@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Products", href: "/products" },
+  { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -128,6 +129,8 @@ export function ZeroFrameChrome() {
   const [viewBox, setViewBox] = useState<string>("0 0 1440 900");
 
   useEffect(() => {
+    let rafId = 0;
+
     const update = () => {
       const w = document.documentElement.clientWidth || window.innerWidth;
       const h = document.documentElement.clientHeight || window.innerHeight;
@@ -142,14 +145,20 @@ export function ZeroFrameChrome() {
       setBorderD(buildInnerBorderPath(geom));
     };
 
+    const scheduleUpdate = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(update);
+    };
+
     update();
 
-    const ro = new ResizeObserver(update);
+    const ro = new ResizeObserver(scheduleUpdate);
     if (capsuleRef.current) ro.observe(capsuleRef.current);
-    window.addEventListener("resize", update);
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
       ro.disconnect();
-      window.removeEventListener("resize", update);
+      window.removeEventListener("resize", scheduleUpdate);
     };
   }, []);
 

@@ -7,7 +7,7 @@ import Waves from "@/components/react-bits/Waves";
 import Topography from "@/components/react-bits/Topography";
 import DotGrid from "@/components/react-bits/DotGrid";
 import LineWaves from "@/components/react-bits/LineWaves";
-import Radar from "@/components/react-bits/Radar";
+import { SupportSignalCanvas } from "@/components/SupportSignalCanvas";
 
 export interface ServiceCardItem {
   num: string;
@@ -126,16 +126,7 @@ const VISUAL_MAP: Record<ServiceCardItem["visual"], () => ReactNode> = {
       enableMouseInteraction
     />
   ),
-  radar: () => (
-    <Radar
-      color="#7C3AED"
-      backgroundColor="transparent"
-      mode="sweep"
-      speed={0.6}
-      ringCount={5}
-      mouseInteraction
-    />
-  ),
+  radar: () => <SupportSignalCanvas />,
 };
 
 export function ServicesBentoGrid() {
@@ -147,7 +138,7 @@ export function ServicesBentoGrid() {
           href="/contact"
           className={`group flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface p-3 transition-colors duration-200 hover:border-purple-600/60 hover:bg-surface-elevated ${item.spanClass}`}
         >
-          {/* React Bits Component Stage */}
+          {/* Visual Component Stage */}
           <div className="relative h-52 w-full overflow-hidden rounded-xl bg-[#07070A] sm:h-60">
             <div className="absolute inset-0">
               {VISUAL_MAP[item.visual]()}

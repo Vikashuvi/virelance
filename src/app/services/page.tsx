@@ -4,6 +4,7 @@ import { CtaSection } from "@/components/CtaSection";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/Button";
 import { ServicesBentoGrid } from "@/components/ServicesBentoGrid";
+import Threads from "@/components/react-bits/Threads";
 
 export default function ServicesPage() {
   return (
@@ -12,17 +13,24 @@ export default function ServicesPage() {
 
       <SmoothScrollProvider>
         <main>
-          {/* Zenvira-Inspired Full-Bleed Image Hero */}
-          <section className="relative flex min-h-[78svh] w-full items-end overflow-hidden bg-[#14121D] pt-[80px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/hero/campaign-4.jpg"
-              alt="Software engineering workspace"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
+          {/* Full-Bleed React Bits Hero */}
+          <section className="relative flex min-h-[78svh] w-full items-end overflow-hidden bg-[#07070A] pt-[80px]">
+            <div className="absolute inset-0">
+              <Threads
+                color="#7C3AED"
+                accentColor="#C4B5FD"
+                amplitude={1.2}
+                distance={0.25}
+                angle={18}
+                speed={0.6}
+                brightness={1.1}
+                opacity={0.8}
+                enableMouseInteraction
+              />
+            </div>
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-[#14121D]/70"
+              className="pointer-events-none absolute inset-0 bg-[#07070A]/35"
             />
 
             <div className="relative z-10 mx-auto w-full max-w-[1180px] px-6 pb-14 pt-24 sm:px-10 sm:pb-20">

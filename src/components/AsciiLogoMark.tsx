@@ -32,8 +32,8 @@ export function AsciiLogoMark({ className = "" }: { className?: string }) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const width = 360;
-    const height = 216;
+    const width = 540;
+    const height = 324;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = width * dpr;
     canvas.height = height * dpr;
@@ -46,8 +46,8 @@ export function AsciiLogoMark({ className = "" }: { className?: string }) {
     const offCtx = offscreen.getContext("2d");
     if (!offCtx) return;
 
-    const padX = 20;
-    const padY = 12;
+    const padX = 24;
+    const padY = 14;
     const scaleX = (width - padX * 2) / 132;
     const scaleY = (height - padY * 2) / 79.2;
     const scale = Math.min(scaleX, scaleY);
@@ -61,8 +61,8 @@ export function AsciiLogoMark({ className = "" }: { className?: string }) {
     offCtx.restore();
 
     const imgData = offCtx.getImageData(0, 0, width, height).data;
-    // 5px spacing keeps each tiny ASCII glyph distinct
-    const step = 5;
+    // 6px spacing keeps each tiny ASCII glyph crisp at the larger scale
+    const step = 6;
     const particles: Particle[] = [];
 
     for (let y = 0; y < height; y += step) {
@@ -94,7 +94,7 @@ export function AsciiLogoMark({ className = "" }: { className?: string }) {
 
     const drawParticles = () => {
       ctx.clearRect(0, 0, width, height);
-      ctx.font = "600 4.5px monospace";
+      ctx.font = "600 5.5px monospace";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
@@ -119,7 +119,7 @@ export function AsciiLogoMark({ className = "" }: { className?: string }) {
 
     const render = () => {
       frame += 1;
-      const radius = 52;
+      const radius = 76;
       let anyMoving = false;
 
       for (let i = 0; i < particles.length; i++) {
@@ -200,7 +200,7 @@ export function AsciiLogoMark({ className = "" }: { className?: string }) {
       ref={canvasRef}
       role="img"
       aria-label="Virelance monogram"
-      className={`h-[156px] w-[260px] cursor-crosshair select-none sm:h-[216px] sm:w-[360px] ${className}`}
+      className={`h-[192px] w-[320px] max-w-full cursor-crosshair select-none sm:h-[270px] sm:w-[450px] lg:h-[324px] lg:w-[540px] ${className}`}
     />
   );
 }

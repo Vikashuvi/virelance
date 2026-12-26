@@ -119,6 +119,12 @@ export function Footer() {
           </p>
           <div className="flex items-center gap-6">
             <Link
+              href="/careers"
+              className="font-sans text-xs font-medium text-white/85 underline underline-offset-4 transition-colors hover:text-white"
+            >
+              Careers
+            </Link>
+            <Link
               href="/design-system"
               className="font-sans text-xs font-medium text-white/85 underline underline-offset-4 transition-colors hover:text-white"
             >

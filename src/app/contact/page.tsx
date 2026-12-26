@@ -98,7 +98,27 @@ export default function ContactPage() {
 
     setErrorMsg("");
 
-    await new Promise((resolve) => setTimeout(resolve, 650));
+    const response = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: trimmedName,
+        email: trimmedEmail,
+        message: trimmedMessage,
+      }),
+    });
+
+    if (!response.ok) {
+      let messageText = "Unable to send your message. Please try again.";
+      try {
+        const data = (await response.json()) as { error?: string };
+        if (data.error) messageText = data.error;
+      } catch {
+        // Use default error message
+      }
+      setErrorMsg(messageText);
+      throw new Error(messageText);
+    }
 
     setName("");
     setEmail("");
@@ -143,10 +163,10 @@ export default function ContactPage() {
                       </dt>
                       <dd className="mt-1">
                         <a
-                          href="mailto:hello@virelance.com"
+                          href="mailto:virelancetech@gmail.com"
                           className="font-sans text-base font-bold text-foreground transition-colors hover:text-purple-600"
                         >
-                          hello@virelance.com
+                          virelancetech@gmail.com
                         </a>
                       </dd>
                     </div>
@@ -157,24 +177,11 @@ export default function ContactPage() {
                       </dt>
                       <dd className="mt-1">
                         <a
-                          href="tel:+14158904321"
+                          href="tel:+918667898085"
                           className="font-sans text-base font-bold text-foreground transition-colors hover:text-purple-600"
                         >
-                          (415) 890-4321
+                          +91 86678 98085
                         </a>
-                      </dd>
-                    </div>
-
-                    <div>
-                      <dt className="font-sans text-xs font-medium text-muted-foreground">
-                        Address:
-                      </dt>
-                      <dd className="mt-1 font-sans text-base font-bold leading-relaxed text-foreground">
-                        123 Innovation Avenue, Suite 456
-                        <br />
-                        Tech District, San Francisco, CA 94107
-                        <br />
-                        United States
                       </dd>
                     </div>
                   </dl>

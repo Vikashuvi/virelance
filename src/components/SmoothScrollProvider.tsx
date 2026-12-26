@@ -27,14 +27,17 @@ export function SmoothScrollProvider({
       const prefersReducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;
-      if (prefersReducedMotion) return;
+      const isTouchOrSmall =
+        window.matchMedia("(pointer: coarse)").matches ||
+        window.innerWidth < 1024;
+      if (prefersReducedMotion || isTouchOrSmall) return;
 
       const smoother = ScrollSmoother.create({
         wrapper,
         content,
-        smooth: 1.15,
+        smooth: 1.0,
         effects: true,
-        smoothTouch: 0.1,
+        smoothTouch: false,
       });
 
       ScrollTrigger.refresh();
