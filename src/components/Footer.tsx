@@ -85,20 +85,24 @@ export function Footer() {
               >
                 X
               </Link>
-              <Link
-                href="/contact"
+              <a
+                href="https://www.linkedin.com/company/virelance/"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Virelance on LinkedIn"
                 className="font-sans text-xs font-semibold text-white/85 transition-colors hover:text-white"
               >
                 LinkedIn
-              </Link>
-              <Link
-                href="/contact"
+              </a>
+              <a
+                href="https://www.instagram.com/virelancetech?hvrq=MW5vNGcybXQ5aXZwZg=="
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Virelance on Instagram"
                 className="font-sans text-xs font-semibold text-white/85 transition-colors hover:text-white"
               >
                 Instagram
-              </Link>
+              </a>
               <Link
                 href="/contact"
                 aria-label="Virelance on GitHub"

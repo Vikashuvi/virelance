@@ -24,7 +24,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: "Instagram",
-    href: "https://instagram.com",
+    href: "https://www.instagram.com/virelancetech?hvrq=MW5vNGcybXQ5aXZwZg==",
     icon: (
       <svg
         width="18"
@@ -45,7 +45,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: "LinkedIn",
-    href: "https://linkedin.com",
+    href: "https://www.linkedin.com/company/virelance/",
     icon: (
       <svg
         width="18"
